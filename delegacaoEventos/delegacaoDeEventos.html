@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delegação de Eventos</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Delegação de Eventos</h1>
+    <p>O objetivo do exercício é saber qual dos ítens acionou o evento. Para verificar use o  DevTools.</p>
+
+    <ul class="ulEstilo">
+        <li>ítem 1</li>
+        <li>ítem 2</li>
+        <li>ítem 3</li>
+        <li>ítem 4</li>
+    </ul>
+    
+    <div>
+        conteúdo.
+    </div>
+
+    <script>
+        const ulPai = document.querySelector(".ulEstilo");
+
+        ulPai.addEventListener("click", (e => {
+            console.log(e.target); //Isso mostra a tag <li> que disparou o evento.
+            console.log(e.currentTarget); //Isso mostra qual elemento pai que 'ouve' o evento.
+
+        }))
+
+        /*ulPai.addEventListener("click", (e => {
+            console.log(e.currentTarget);
+        }))*/
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+* {
+    box-sizing: border-box;
+}
+
+.secao1 {
+    border: 1px solid gray;
+    width: 300px;
+    height: 260px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 8px;
+    background-color: rgb(252, 237, 217);
+
+}
+
+.divTamanho button {
+    background-color: rgb(255, 236, 152);
+    border: 1px solid gray;
+    cursor: pointer;
+}
+
+.divQtd {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 300px;
+}
+
+.divBotMaisMenos button {
+    cursor: pointer;
+}
+
+.divBotMaisMenos button:hover {
+    background-color: gray;
+    color: white;
+}
+
+.divQtd span {
+    margin-left: 10px;
+}
+
+.divFinalizar {
+    margin-top: 20px;
+}
+
+.divFinalizar button {
+    cursor: pointer;
+    background-color: gray;
+}
+
+.divFinalizar button:hover {
+    /*background-color: gray;*/
+    color: white;
+}

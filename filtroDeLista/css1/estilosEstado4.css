@@ -1,0 +1,18 @@
+* {
+    box-sizing: border-box;
+}
+
+#cont {
+    width: 200px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    background-color: rgb(182, 245, 224);
+    border-radius: 10px;
+}
+
+#cont button {
+    background-color: rgb(255, 215, 141);
+    border-radius: 8px;
+    border: solid 2px rgb(99, 98, 98);
+}

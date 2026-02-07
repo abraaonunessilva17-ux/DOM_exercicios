@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Estado3</title>
+</head>
+<body>
+    <h1>Exercício de Estado3</h1>
+    <p>Esse é o terceiro exercício de estado, o que faremos é treinar mais uma forma de estado, este é focado em mudar atributos (como o type do input).</p>
+    <p>E para isso iremos Mostrar/Esconder Senha (O "Toggle" de Atributo).</p>
+
+    <div>
+        <input type="password" placeholder="Insira uma senha:">
+
+        <button>Mostrar</button>
+    </div>
+    
+    <script>
+        //Selecionar tag input.
+        const campoInput = document.querySelector("input");
+
+        //Selecionar tag button.
+        const mostrar = document.querySelector("button");
+
+        //Estado inicial.
+        let senhaVisivel = false;
+
+        function mostrarSenha () {
+            senhaVisivel = !senhaVisivel; //Usamos negação lógica para criar alternância entre um valor e outro.
+        }
+
+        mostrar.addEventListener("click", (e) => {
+            mostrarSenha(); //Invoca o estado antes.
+
+            if(senhaVisivel === true) { //OBS: Não confunda o sinal de 'atribuição' = com o de 'comparação' ===.
+                campoInput.type = "text"; //Aqui trocamos o tipo do campo input para texto, para mostrar a senha.
+                mostrar.innerText = "Esconder Senha"; //Mostramos "Esconder Senha" no botão quando a senha aparece.
+            } else {
+                campoInput.type = "password"; //Aqui trocamos o tipo do campo input para password, para esconder a senha.
+                mostrar.innerText = "Mostrar Senha"; //Mostramos "Mostrar" no botão quando a senha sumir.
+            }
+
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css1/estilos2.css">
+</head>
+<body>
+    <h1>Mini CRUD 2</h1>
+    <p>Nesse exercício criarei novamente um mini CRUD, dessa vez sozinho, esse é um exercício super importante pois ele cria um mini sistema que simula as 4 operações básicas de qualquer sistema com dados.</p>
+    <p>As operações são: Create → criar dados. Read → listar/mostrar dados. Update → editar dados. Delete → apagar dados. </p>
+    <p>Mini CRUD é um treino completo de como os dados nascem, aparecem, mudam e morrem dentro de uma aplicação. Se você domina mini CRUD entende a base de 80% dos sistemas reais.</p>
+    <p>Dica, é melhor usar tag form pra isso na maior parte do tempo.</p>
+
+    <div id="secaoUm">
+         <form id="formTarefa">
+            <input id="inputTarefa" type="text" placeholder="Insira uma tarefa..">
+
+            <button id="adicionarBut" type="submit">Adicionar</button>
+         </form>
+
+         <ul class="listaTarefas">
+
+         </ul>
+    </div>
+    
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formTarefa");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecionando tag button.
+        const salvar = document.querySelector("#adicionarBut");
+
+        //Selecionar tag ul/lista de tarefas.
+        const ulLista = document.querySelector(".listaTarefas");
+
+        //Estado inicial de coleção.
+        let tarefas = [];
+
+        //Estado que controla a edição da tarefa.
+        let idEditar = null;
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); //Para evitar que o formulário recarregue a página.
+
+            const campoInput = input.value.trim(); //Armazenamos o valor que é pego no campo input.
+
+            if(idEditar !== null) {
+                const tarefaSelecionada = tarefas.find(t => t.id === idEditar);
+
+                tarefaSelecionada.texto = campoInput;
+
+                idEditar = null;
+
+                salvar.innerText = `Adicionar`;
+            } else {
+                const objetoTarefa = {
+                    id: Date.now(),
+                    texto: campoInput
+                }
+
+                tarefas.push(objetoTarefa);
+            }
+
+            input.value = ""; //Limpar campo input.
+
+            input.focus(); //Deixa o campo input pronto pra digitar.
+
+            //Função de renderizar tela abaixo.
+            renderizarTela();
+        })
+
+        function renderizarTela() {
+           ulLista.innerHTML = ""; //Limpa a tela.
+
+
+           tarefas.forEach(tarefa => {
+           const li = document.createElement("li"); //Cria a tag li em que cada tag li será uma tarefa.
+
+           li.innerHTML = `<div class="pai">
+           <span>${tarefa.texto}</span>
+           <button onclick="criarEdicao(${tarefa.id})">Editar</button>
+           <button onclick="remover(${tarefa.id})">Remover</button>
+           </div>`; //A renderização dos elementos que estarão dentro de cada li, já que as li representam cada tarefa.
+
+           ulLista.appendChild(li);
+           })
+        }
+
+        window.criarEdicao = (id) => {
+            const tarefaEmEdicao = tarefas.find(t => t.id === id);
+
+            input.value = tarefaEmEdicao.texto; //Isso pega o texto da tarefa que está sendo editada e coloca no campo input para você alterar.
+
+            idEditar = id; //Isso indica que a edição vai começar, pois até agora estava 'null'.
+
+            salvar.innerText = `Salvar Edição`; //Altera o texto do botão enquanto editamos, pra que ele mostre 'Salvar Edição'.
+
+            input.focus(); //Isso deixa o campo input pronto pra próxima edição.
+        }
+
+        window.remover = (id) => {
+            tarefas = tarefas.filter(t => t.id !== id); //Isso deixa no array tarefas somente as que não tem o 'id' da tarefa selecionada.
+
+            renderizarTela();
+        }
+
+    </script>
+</body>
+</html>

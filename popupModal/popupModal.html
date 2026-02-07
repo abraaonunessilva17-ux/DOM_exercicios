@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Popup Modal</h1>
+    <p>Nesse exercício criarei um Popup, um bloco de conteúdo que se abre conforme o clique em um botão, e clicando no mesmo botão fechamos o popup, e se clicarmos fora da tela também fecharemos.</p>
+
+    <div class="secao1">
+          <button>Abrir</button>
+    </div>
+    <div class="divCont">
+        <p class="pCont">Eu não sei mais o que dizer. - Eu não sei mais o que dizer, que o fim do mundo o gelo vai ser, que o fim do mundo o gelo vai ser. Preparem se para a era do Gelo! Recuperem o melãããããão!! Tay Quan Dodôs Attttaaaqueeemm!!</p>
+    </div>
+    
+    <script>
+        //Selecionar botão.
+        const botao = document.querySelector("button");
+
+        //Selecionar o conteúdo.
+        const divCont = document.querySelector(".divCont");
+
+        //Selecionar tag body.
+        const telaGeral = document.querySelector("body");
+
+        //Criar estado do botão.
+        let estadoBotao = false;
+
+        //Função que altera o estado.
+        function alterarEstadoBotao () {
+            estadoBotao = !estadoBotao; //Negação lógica '!' para alternar o valor do estado.
+        }
+
+        //Criar evento de click que abre o popup.
+        botao.addEventListener("click", (e) => {
+            e.stopPropagation(); //Isso impede que o clique chegue no body, pq temos dois eventos de clique que fecham o conteúdo, e como o segundo é a tag body que envolve tudo, então dá bug.
+
+            alterarEstadoBotao(); //Invocamos a função que altera o estado.
+
+            if(estadoBotao === true) { //Se o estado é 'true'.
+                divCont.style.visibility = "visible"; //Deixe o conteúdo visível.
+                botao.innerText = "Fechar"; //Altere o texto do botão para "Fechar".
+
+            } else {
+                divCont.style.visibility = "hidden"; //Deixe o conteúdo invisível.
+                botao.innerText = "Abrir"; //Altere o texto do botão para "Abrir".
+            }
+        })
+
+        telaGeral.addEventListener("click", (e) => {
+            //Se clicou no body então queremos fechar o conteúdo, por isso devemos forçar o estado como 'false'.
+            estadoBotao = false;
+            divCont.style.visibility = "hidden";
+            botao.innerText = "Abrir";
+        }
+    )
+        
+        
+
+
+    </script>
+</body>
+</html>

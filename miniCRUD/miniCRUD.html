@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini CRUD</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Mini CRUD</h1>
+    <p>Nesse exercício criaremos um mini CRUD, esse é um exercício super importante pois ele cria um mini sistema que simula as 4 operações básicas de qualquer sistema com dados.</p>
+    <p>As operações são: Create → criar dados. Read → listar/mostrar dados. Update → editar dados. Delete → apagar dados. </p>
+    <p>Mini CRUD é um treino completo de como os dados nascem, aparecem, mudam e morrem dentro de uma aplicação. Se você domina mini CRUD entende a base de 80% dos sistemas reais.</p>
+    <p>Dica, é melhor usar tag form pra isso na maior parte do tempo.</p>
+
+    <div id="container">
+        <h2>Gerenciador de Tarefas</h2>
+
+        <form id="formTarefa">
+            <input type="text" id="inputTarefa" placeholder="Digite sua tarefa..." required>
+            <button type="submit" id="btnSalvar">Adicionar
+            </button>
+        </form>
+
+        <ul id="listaTarefas">
+
+        </ul>
+    </div>
+
+
+    <script>
+        //Selecionando o formulário.
+        const form = document.querySelector("#formTarefa");
+
+        //Selecionando tag input.
+        const campoInput = document.querySelector("#inputTarefa");
+
+        //Selecionando o botão de adicionar.
+        const salvar = document.querySelector("#btnSalvar");
+
+        //Selecionar tag ul que receberá a lista.
+        const ulLista = document.querySelector("#listaTarefas");
+
+        //Estado da aplicação.
+        let tarefas = [];
+        //Variável que será usada para editar uma tarefa.
+        let idEditar = null;
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); //Para evitar que o form recarregue a página antes da hora.
+
+            const dadoInput = campoInput.value.trim(); //Armazena o valor digitado no campo input, o 'trim()' ignora os espaços.
+
+            if(idEditar !== null) { //No if estamos dizendo: se o 'idEditar' for diferente de nulo. Ou seja, ele contém ítem.
+                const editarTarefa = tarefas.find(t => t.id === idEditar); //Em 'editarTarefa' temos o estado 'tarefas' e nele inserimos o 'find' para pegar somente UMA tarefa, a que editaremos. No 't.id', o 't' se refere a uma 'tarefa' do (tarefas), e o 'id' é a chave do obj que criaremos para inserir no estado. IMPORTANTE, na comparação (t.id === idEditar) o que dizemos é, que essa tarefa específica que tem esse id, é justamente a que estou editando.
+                editarTarefa.texto = dadoInput; //No 'editarTarefa' usamos a propriedade 'texto' do objeto que será criado, e dizemos que ele é igual ao 'dadoInput', ou seja internamente o texto que foi editado agora é inserido no 'tarefas'.
+
+                idEditar = null; //Isso serve para encerrar a edição, dessa forma dizemos que tudo já foi feito e agora o estado precisa estar pronto pra receber novas tarefas.
+                salvar.innerText = `Adicionar`; //Alteramos o texto do botão para 'adicionar'.
+            } else { //A qui o Else quer dizer se estamos adicionando pela 1° vez e não editando.
+                const novaTarefa = { //Criamos um objeto para receber nossa tarefa.
+                    id: Date.now(), //criamos essa propriedade 'id' para identificar a tarefa, e usamos o 'Date.now' como uma forma de pegar o tempo em milissegundos de cada tarefa, pois pra ser editado a tarefa precisa de um valor 'único'.
+                    texto: dadoInput //Aqui criamos a propriedade 'texto' para representar o nome da tarefa, e como 'nome' inserimos o 'dadoInput' que contém o nome digitado no input.
+                }
+                tarefas.push(novaTarefa); //Aqui inserimos o objeto da tarefa no array/estado 'tarefas'.
+            }
+            campoInput.value = ""; //Isso do lado de fora do 'if else' serve para limpar o campo input toda vez que uma tarefa é editada ou adicionada pela 1° vez.
+
+            campoInput.focus();//Isso serve apenas para que o campo input esteja pronto para editar sem você precisar clicar nele.
+
+            //Aqui abaixo ficará a função de renderizar, que atualizará a tela mostrando o que foi feito.
+            renderizarTela();
+        })
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Isso limpa a tela que mostrará o resultado, procedimento padrão.
+
+            tarefas.forEach(tarefa => { //Usamos no estado/array 'tarefas' o forEach para que cada tarefa interna receba os códigos abaixo.
+                const li = document.createElement("li"); //Criamos para cada tarefa a tag 'li' que será mostrada na tela.
+
+                li.innerHTML = `<div class="tela"><span>${tarefa.texto}</span><div class="divCont"><button class="butEditar" onclick="backendEditar(${tarefa.id})">Editar</button><button class="butRemover" onclick="remover(${tarefa.id})">Remover</button>
+                    </div></div>`; //Aqui inserimos na tag 'li' pelo innerHTML 3 tags para usar e mostrar na nossa tela, criamos a 'div' que armazenará a tag do botão 'editar', e do botão 'remover'. 
+                
+                ulLista.appendChild(li); //Inserimos a tag 'li' dentro da 'ulLista' que é a tag 'ul' do nosso conteúdo.
+            });
+        }
+
+        window.backendEditar = (id) => { //Usamos 'window' para que de tudo certo com a função, pois o botão 'editar' foi escrito com templateString e não com HTML real, criamos a função 'backendEditar' para o funcionamento do botão editar tarefa, o parâmetro (id) serve para pegar o 'id' da tarefa que foi 'escolhida' para ser editada, isso se conecta justamente com o botão 'editar' criado na função 'renderizar', clica no botão e o id dele conecta com essa função.
+            const tarefaAchada = tarefas.find(t => t.id === id); //'tarefaAchada' armazena a tarefa que foi escolhida pra ser editada, por isso usamos o estado/array 'tarefas' para escolher dele somente a tarefa achada, por isso o 't.id' é === id, isso diz que o 'id' da tarefa escolida é o mesmo do parâmetro da função. Precisamos disso pra ter o objeto com o id, e não só o id.
+            campoInput.value = tarefaAchada.texto; //Aqui estamos pegando a propriedade 'texto' da tarefa achada (porque cada tarefa é um objeto, e texto é uma propriedade disso), e estamos inserindo esse texto que é o nome da tarefa no campo input. Assim o campo input na tela terá o nome da tarefa para ser editado.
+            idEditar = id; //Aqui é o que ativa o modo de edição, lembre que no início quando usamos no 'if' a condição pra que a edição só iniciasse se o 'idEditar' fosse diferente de 'null', então é aqui que passamos o 'id' da tarefa específica como o valor que ativa a edição.
+            salvar.innerText = `Salvar Alteração`; //Aqui alteramos temporariamente o texto do botão, normalmente ele se chama 'adicionar', mas no modo de edição ele se chamará 'Salvar Alteração'.
+            campoInput.focus(); //Isso serve apenas para que o campo input esteja pronto para editar sem você precisar clicar nele.
+        }
+
+        window.remover = (id) => { //Aqui usamos de novo o window porque como o botão 'remover' foi criado em template string, isso é necessário. Criamos a função remover para que o botão remova a tarefa específica da lista. O 'id' do parâmetro se refere ao id da tarefa que vai ser editada, isso se conecta com a função 'renderizar' que já fizemos.
+            tarefas = tarefas.filter(t => t.id !== id); //Aqui pegamos o estado/array 'tarefas' e nele usamos o método filter que funciona de forma diferente do 'find', pois nele o 't.id' são as tags que não serão apagadas, e o 't.id !== id' quer dizer, mantenha todas as tarefas que não forem a que será apagada, por isso usamos o 'id' no fim dessa expressão, pois ele se refere a tarefa que vai ser apagada.
+            renderizarTela(); //Usamos a função de renderizar a tela para que a mudança da remoção da tarefa seja mostrada.
+        }
+
+
+    </script>
+</body>
+</html>
+<!--Já aprendemos que existem 3 pilares o estudo do estado.
+
+Nesse exercício usamos o ' let idEditar = null', esse é diferente dos tipos que vimos nesses pilares, pois não é nem tipo 'numérico', nem 'booleano', ou de tipo que será usado para alternar em vários ítens (""), esse 'null' é um tipo 'mais evoluído', moderno e significa uma forma de representar que 'nenhum ítem está selecionado', sendo esses ítens as 'tarefas' a serem editadsa. -->

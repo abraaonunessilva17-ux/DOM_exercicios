@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação com Estrelas</title>
+    <link rel="stylesheet" href="css1/avaliacaoComEstrelas.css">
+</head>
+<body>
+    <h1>Avaliação com Estrelas</h1>
+    <p>Nesse exercício criarei uma lista não dinâmica de filmes com um sistema de avaliações de notas por estrelas. A idéia é treinar a centralização de estados com state, fluxo de dados, estado temporário, filtro de estado, estado derivado, renderização condicional e etc.</p>
+
+    <div id="secaoUm"> 
+    <label for="inputBusca">Buscar</label>
+    <input id="inputBusca" type="number" placeholder="Nota mínima..               🔎">
+    <ul id="lista"></ul>
+    <p id="mediaNotasFilmes">Média de notas dos filmes do Catálogo.</p><!--Mostrará 'vazio' se não tiver nenhum filme.-->
+    </div>
+    
+    <script>
+        const inputNotaMinima = document.querySelector("#inputBusca");
+        const lista = document.querySelector("#lista");
+        const mediaTotal = document.querySelector("#mediaNotasFilmes");
+
+        const state = {
+            filmes: [
+                { nome: "Avatar, o Caminho da Água", id: 1, notas: []}, 
+                { nome: "O Senhor dos Anéis, o Retorno do Rei", id: 2, notas: []}, 
+                { nome: "Interstellar", id: 3, notas: []}, 
+                { nome: "Planeta dos Macacos, A Origem", id: 4, notas: []},
+                { nome: "Capitão América, O Soldado Invernal", id: 5, notas: []}
+            ],
+            filtroNotaMinima: 0 //Estado temporário que será alterado e mudará a visu dos filmes na tela.
+        }
+
+        function renderizarTela() {
+            lista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const filmesFiltrados = filtrarFilmes (state.filmes, state.filtroNotaMinima) ; //Boa prática de estado derivado.
+
+            filmesFiltrados.forEach(filme => {
+                const li = document.createElement("li"); 
+
+                const span = document.createElement("span"); //Criei span para mostrar total de votos
+                span.innerHTML = `Total de votos: ${filme.notas.length}`;
+
+                li.innerHTML = renderizarItens (filme)
+        
+                li.appendChild(span);
+
+                lista.appendChild(li);
+            })
+
+            const mediaDasNotas = calcularMediaGeral(filmesFiltrados); //'mediaDasNotas' invoca a função 'calcularMedia' e aplica 'filmesFiltrados' como argumento. Isso ativa a média. OBS: Usamos 'filmesFiltrados' direto como argumento pois queremos mostrar a média somente dos alunos que são mostrados.
+
+            mediaTotal.textContent = filmesFiltrados.length === 0 ? `Nenhum filme encontrado.` : `Média de notas dos filmes do Catálogo é: ${mediaDasNotas}`; //Aqui estamos alterando o conteúdo de texto da tag 'mediaTotal' que mostra a 'média'. Na condição ternária temos: se 'filmesFiltrados' estiver vazio, mostre "Nenhum filme encontrado", se não mostre as médias.
+        }
+
+        function renderizarItens (filme) {
+            let estrelasHTML = ""; //Criamos um 'mini estado' para que tenhamos estrelas dinâmicas, que depois serão adicionadas em cada ítem.
+
+            const mediaAtual = calcularMedia(filme); //Primeiro, calculamos a média para usar no laço abaixo.
+
+            for(let i = 1; i <= 5; i++) { //Criamos um laço 'for' para gerar 5 estrelas.
+
+            const classeAcesa = i <= Math.round(mediaAtual) ? "acesa" : ""; //Verificamos se a estrela deve estar acesa.
+
+                 estrelasHTML += `<span class="estrelas ${classeAcesa}" data-id="${filme.id}" data-notas="${i}" >★ </span>
+                 `; //Atualizamos o 'mini estado' para que seja uma tag <span>.
+                    
+            }
+
+            return `<span>Filme: ${filme.nome}</span> |
+            <span>Estrelas: ${estrelasHTML}</span> |
+            <span>Media: ${calcularMedia(filme)} | </span>`;
+            
+        }
+
+        function calcularMedia(filme) {
+            if(!filme.notas || filme.notas.length === 0) {
+                return 0; //Verificamos se o array de notas do filme está vazio ou se é zero para não divir por zero.
+            }
+            const soma = filme.notas.reduce((a, b) => a + b, 0); //Aqui soma as notas de um filme individual.
+
+            return Number((soma / filme.notas.length). toFixed(1)); //Retornamos a média, dividindo a soma pela quantidade de notas de cada filme, mas passamos isso em 'Number'.
+        }
+
+        function calcularMediaGeral(listaFilmes) {
+            if(listaFilmes.length === 0) {
+                return 0; //Se a lista de filmes estiver vazia, retorne zero.
+            }
+
+            const filmesComNota = listaFilmes.filter(f => f.notas.length > 0); //Aqui estamos filtrando somente os filmes que contém nota, para não estragar a média.
+            if(filmesComNota.length === 0) {
+                return 0; //Se filmesComNota estiver vazio, retorne zero.
+            }
+
+            const somaDasMedias = filmesComNota.reduce((acc, filme) => acc + calcularMedia(filme), 0); //Em 'somaDasMedias' filtramos o 'filmesComNota' usando 'reduce' e para somar as médias de cada filme contido, invocamos a função anterior 'calcularMedia(filme)'.
+
+            return (somaDasMedias / filmesComNota.length).toFixed(1); //Retornamos a divisão da somaDasMedias com os filmesComNota.
+        }
+
+        function registrarNota(id, nota) { //Essa função é a que de fato recebe os cliques nas estrelas e registra as notas nos ítens corretos do array.
+            const filme = state.filmes.find(f => f.id === id); //Localizamos o filme no 'state' pelo id.
+
+            filme.notas.push(nota); //E inserimos a nota dele no array dele.
+
+            renderizarTela();
+        }
+
+        lista.addEventListener("click", (e) => {
+            const botaoClicado = e.target; 
+
+            if(botaoClicado.classList.contains("estrelas")) {
+                const idCorreto = Number(botaoClicado.dataset.id); //Para saber qual 'ítem correto' clicamos.
+                const valorNota = Number(botaoClicado.dataset.notas); //Pra saber qual dos botões de estrelas clicamos. Isso sabe qual do botões de estrela correto do ítem correto que foi clicado.
+                registrarNota(idCorreto, valorNota); //Invocamos a função que vai receber o 'id' e a 'nota' correta e vai alterar o 'state'.
+                //Resumindo, se clicar em uma das estrelas registramos o 'id' do ítem e a 'nota' na função 'registrarNota'.
+            }
+        })
+
+        inputNotaMinima.addEventListener("input", (e) => {
+            state.filtroNotaMinima = e.target.value; //Atualizamos nosso filtro de estado que também é um estado temporário do state.
+            renderizarTela();
+        })
+
+        function filtrarFilmes (filmes, filtro) {
+            if(!filtro || filtro === "") {
+                return filmes; //Se o filtro estiver vazio ou for zero, retorna todos os filmes.
+            }
+
+            const notaMinima = Number(filtro); //Se tiver algo no campo busca armazenaremos esse valor em 'notaMinima'.
+
+            return filmes.filter(filme => {
+                //Calculamos a média de um aluno específico para comparar com os outros.
+            
+                const mediaIndividual = calcularMedia(filme); //Para a média individual invocamos a função 'calculaMedia(filme)' para evitar erro de divisão por zero.
+
+                return mediaIndividual >= notaMinima;
+            })
+        }
+        
+
+        renderizarTela();
+    </script>
+</body>
+</html>

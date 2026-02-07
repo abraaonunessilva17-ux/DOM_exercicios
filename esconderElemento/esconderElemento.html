@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esconder Elemento</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+
+<body>
+    <h1>
+        Esconder elemento
+    </h1>
+    <p>Clique no botão abaixo de uma imagem e ela sumirá, clique de novo e ela voltará a aparecer.</p>
+
+    <div id="caixaImagem">
+        <img id="imgUm" src="img/WhatsApp Image 2025-12-07 at 19.24.30 (1).jpeg">
+
+        <img id="imgDois" src="img/Gemini_Generated_Image_aynrx0aynrx0aynr.png">
+    </div>
+
+    <div id="caixaBotoes">
+        <a class="Mostrar1">Mostrar/Esconder</a>
+        <a class="Mostrar2">Mostrar/Esconder</a>
+    </div>
+
+    <script>
+        //Selecionando os botões.
+         const botao1 = document.querySelector(".Mostrar1");
+
+         const botao2 = document.querySelector(".Mostrar2");
+
+         //Selecionando as imagens, isso é necessário porque alteraremos sua visibilidade com 'visibility: hidden'.
+         const img1 = document.querySelector("#imgUm")
+
+         const img2 = document.querySelector("#imgDois");
+
+         //Início da lógica.
+         function ocultarMostrarImagem1 () {
+             if(img1.style.visibility === "hidden") {
+                img1.style.visibility = "visible";
+             } else {
+                img1.style.visibility = "hidden";
+             }//Usei 'if else' para simular um 'toggle', ou seja para alternar no mesmo botão o 'esconder/mostrar'.
+         }
+
+         function ocultarMostrarImagem2 () {
+            if(img2.style.visibility === "hidden") {
+                img2.style.visibility = "visible";
+            } else {
+                img2.style.visibility = "hidden";
+            }
+         }
+
+         //Testando ocultar/mostrar na imagem1 no botão1.
+         botao1.onclick = ocultarMostrarImagem1;
+
+         //Testando ocultar/mostrar na imagem2 no botão2.
+         botao2.onclick = ocultarMostrarImagem2;
+         
+    </script>
+</body>
+</html>

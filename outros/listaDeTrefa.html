@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício Complementar de DOMM</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Exercício Complementar de DOM</h1>
+    <h2>Lista de Tarefas</h2>
+    <p id="pInfo">Essa lista de tarefas incluirá todos os conceitos que aprendemos até agora sobre DOM, desde o uso de 'Centralização de Estado', 'Estado Derivado', 'Delegação de Eventos', Fluxo de Dados', 'Função Pura', 'Função como Componentes', 'Re render' e etc. </p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label>Tarefa</label>
+            <input id="inputTarefa" type="text" placeholder="Insira uma tarefa..">
+
+            <button type="submit" id="add">Adicionar</button>
+
+            <div id="secaoDois"><p id="aviso"></p></div>
+
+        </form>
+        <ul id="ulLista">
+
+        </ul>
+    </div>
+    
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+        //Selecionando tag ul da lista.
+        const ulLista = document.querySelector("#ulLista");
+        //Coleção de Estados.
+        const state = {
+            estados: []
+        }
+
+        function adicionarTarefaNoEstado(nome) {
+            state.estados.push({nome, id: Date.now()})
+
+            renderizarTela();
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault() //Evita que o form recarregue a página.
+
+            const valorInput = input.value.trim();
+
+            if(valorInput === "") {
+                aviso.innerText = "Insira uma tarefa válida!";
+                return; //Encerra o código.
+            }
+            aviso.innerText = ""; //Remove o aviso.
+
+            adicionarTarefaNoEstado(valorInput); //Chamo a função de adicionar como um callback, e insiro nela o 'valorInput' que é a tarefa criada.
+
+            input.value = ""; //Limpa o campo input após adicionar.
+        })
+
+        function removerTarefa(id) {
+            state.estados = state.estados.filter(t => t.id !== id)
+
+            renderizarTela();
+        }
+
+        ulLista.addEventListener("click", (e) => {
+            const botaoClicado = e.target; 
+
+            if(botaoClicado.classList.contains("btn-remover")) {
+                const botaoCertoId = Number(botaoClicado.dataset.id); //Seleciona o botão correto.
+
+                removerTarefa(botaoCertoId);
+            }
+        })
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            aviso.innerText = state.estados.length > 0 ? `Você tem ${state.estados.length}` : `Adicione uma tarefa.`;
+
+            const tarefasParaCriar = [...state.estados]; //Boa prática de estado derivado, criar cópia do estado.
+
+            tarefasParaCriar.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                li.innerHTML = renderizarTarefa(tarefa)
+
+                ulLista.appendChild(li);
+            })
+        }
+
+        function renderizarTarefa(tarefa) {
+            return `<div><p>${tarefa.nome}</p>
+                <button class="btn-remover" type="button" data-id="${tarefa.id}">Remover</button>
+                </div>`; 
+        }
+
+        renderizarTela();
+    </script>
+</body>
+</html>

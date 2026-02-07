@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Ítem da Lista (inline).</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <h1>Editar ítem da lista (inline).</h1>
+    <p id="pUm">Esse é um exercício de DOM intermediário +, onde faremos algo novo que é criar um sistema interativo simples. Essa é uma tarefa excelente porque ela muda a forma como você enxerga a interface: ela deixa de ser algo "estático" e passa a ser algo "vivo" que reage ao clique do usuário. </p>
+    <p id="pUm">Essa tarefa trabalha com o 'estado temporário', e isso se encaixará como uma pegunta constante: "Tem alguém sendo editado agora"? Se o valor for null, ninguém está sendo editado. A lista aparece normal.
+
+    Se o valor for 3, o seu código sabe que a tarefa de índice 3 precisa aparecer de um jeito diferente das outras.</p>
+
+    <p id="pUm">Simplificando, teremos uma lista de tarefas dinâmicas, e poderemos clicar em qualquer tarefa, quando isso acontecer a mesma se transformará em um campo input onde poderemos editá-la e salvar clicando em ENTER e ESC.</p>
+
+    <div id="secaoUm">
+         <form id="formulario">
+            <label for="tarefaInput">Tarefa</label>
+            <input id="tarefaInput" type="text" placeholder="Insira uma tarefa..">
+
+            <button id="add">Adicionar</button>
+
+            <div id="divAviso">
+                <p id="avisoErro"></p>
+            </div>
+         </form>
+
+         <ul id="ulLista"><!--Tag que armazenará as tarefas.-->
+         </ul>
+    </div>
+
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#tarefaInput");
+
+        //Selecionando tag p - avisoErro.
+        const aviso = document.querySelector("#avisoErro");
+
+        //Selecionando tag ul que mostrará a lista.
+        const ulLista = document.querySelector("#ulLista");
+
+        //Estado de coleção.
+        let tarefas = [];
+
+        //Estado temporário.
+        let editarPorId = null; //Assumimos que não foi editado ainda.
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const valorInput = input.value.trim();
+
+            if(valorInput === "") {
+                aviso.innerText = "Insira uma tarefa válida!"
+                return; //Encerra esse código.
+            }
+
+            aviso.innerText = ""; //Limpa o aviso.
+
+            const objetoTarefa = {
+                nome: valorInput, //Demos ao objeto em 'nome' o nome da tarefa.
+                id: Date.now() //Usamos o 'Date.now()' como id, pois queremos que cada tarefa tenha seu identificador. 
+            }
+
+            tarefas.push(objetoTarefa);
+
+            input.value = ""; //Limpa o campo input assim que a tarefa é feita.
+
+            //Função de renderizar.
+            renderizarTela();
+
+        });
+
+        function renderizarTela () {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            tarefas.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                li.id = tarefa.id; //Adicionei a minha tarefa 'li' justamente o 'id' criado em 'objetoTarefas'.
+
+                if(editarPorId === tarefa.id) {
+                    const inputTarefa = document.createElement("input");
+
+                    inputTarefa.type ="text";
+
+                    inputTarefa.placeholder = "Editar tarefa..";
+
+                    inputTarefa.id = "inputInId"; //Adicionando id no input tarefa.
+
+                    inputTarefa.value = tarefa.nome; //Mostra no input o nome da tarefa pra editar.
+
+                    inputTarefa.addEventListener("keydown", (e) => {
+                        if(e.key === "Enter") { //Se a tecla clicada for 'enter'.
+
+                            const novoNome = inputTarefa.value.trim(); //Armazena o valor inserido nessa tag 'input'.
+
+                            if(novoNome !== "") { //Se 'novoNome' não for 'vazio'.
+                                tarefa.nome = novoNome; //Guarda o novo texto da tarefa no array 'principal'.
+
+                                editarPorId = null; //Encerra a edição.
+
+                                renderizarTela(); //Atualiza a tela com a edição.
+                        } 
+                    }else if(e.key === "Escape") {
+                        editarPorId = null; //Encera a edição
+
+                        renderizarTela(); //Apenas atualiza a tela.
+                    }
+                });
+
+                    li.appendChild(inputTarefa);
+                } 
+                else {
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome; //Criamos tag pNome e inserimos como seu texto o nome da tarefa (tarefa.nome), para que mostre o nome da tarefa na renderização.
+
+                pNome.addEventListener("click", (e) => {
+                    editarTarefaComoInput(tarefa.id); //Aqui em pNome inserimos o evento de clique que nos permitirá editar a tarefa, nisso mandamos a tarefa para o estado temporário, e pra que o evento saiba qual tarefa editar, pois todas terão ess função, passamos 'tarefa.id' no parâmetro.
+                });
+
+                li.appendChild(pNome); //Inserimos 'pNome' em 'li'. 
+                }
+
+                ulLista.appendChild(li); //Inserimos a li dentro de 'ulLista'.
+
+            });
+        };
+
+        function editarTarefaComoInput (id) {
+             const tarefaEncontrada = tarefas.find(t => t.id === id); //Aqui crio uma variável para pegar a tarefa com o id correto do estado 'tarefas', ou seja usamos o 'id' do parâmetro que é o mesmo usado na tarefa 'li'.
+
+             editarPorId = tarefaEncontrada.id; //Aqui atualizamos nosso estado temporário 'editarPorId', ele armazena apenas o 'id' de 'tarefaEncontrada', aqui queremos só o 'id', não a tarefa toda.
+
+             renderizarTela(); //Precisamos refletir a mudança na tela depois de alterar o estado.
+        };
+
+
+
+    </script>
+</body>
+</html>

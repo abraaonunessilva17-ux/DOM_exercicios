@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários Ativos</title>
+</head>
+<body>
+    <h1>Lista de Usuários Ativos</h1>
+    <p>Nesse exercício criaremos uma lista de usuários ativos, e teremos em cada usuário um 'checkbox' para mostrar apenas os usuários ativos. Isso treina centralização de estado, estado derivado, estado temporário, fluxo de dados, arquitetura de dados, funções modulares e etc.</p>
+
+    <div id="secaoUm">
+        <ul id="lista">
+
+        </ul>
+        <p id="usuarios"></p>
+    </div>
+    
+    <script>
+        const lista = document.querySelector("#lista");
+        const usuariosMostrar = document.querySelector("#usuarios");
+        const state = {
+            usuarios: [ 
+                { id: 1, nome: "Moisés", ativo: true }, 
+                { id: 2, nome: "Arão", ativo: false }, 
+                { id: 3, nome: "Isaías", ativo: false }, 
+                { id: 4, nome: "Elias", ativo: true },
+                { id: 5, nome: "Josué", ativo: false },
+            ], 
+            mostrarApenasAtivos: false //Estado temporário que altera a tela, com 'false' assumimos que todos eles estão inativos no momento de alterar no checkbox.
+        }
+
+        function renderizarTela() {
+            lista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const usuariosParaMostrar = state.mostrarApenasAtivos 
+            ? filtrarAtivos() : state.usuarios; //state.mostrarApenasAtivos é a condição que diz: se o checkbox de ativos está marcado? se sim 'renderize a lista filtrada 'filtrarAtivos', se não use o estado 'state.usuarios'.
+
+            usuariosParaMostrar.forEach(usuario => { //Aqui renderiza de forma normal.
+                const li = document.createElement("li"); 
+
+                li.innerHTML = renderizarUsuarios (usuario);
+
+                lista.appendChild(li);
+            })
+
+             //Adicionando os controles (Checkbox e Botão "Todos")
+             const divControles = document.createElement("div"); //Crio uma div.
+
+             divControles.innerHTML = criarCheckBox() + botaoTodosUsuarios(); //Alterei a divControles usando 'innerHTML' e nela invoquei as duas funções que criam os dois checkboxes, um pra mostrar os ativos e outro pra todos.
+
+             //Pequeno ajuste visual: sincronizar os cliques
+             const checkAtivos = divControles.querySelector("#checkar"); //'Seleciono' o checkbox 'ativos' da DIV.
+             const checkTodos = divControles.querySelector("#todos"); //'Seleciono' o checkbox 'todos' da DIV.
+
+             // Sincronização lógica
+             checkAtivos.checked = state.mostrarApenasAtivos; //Se o checkbox 'ativos' estiver 'checked', o estado temporário 'state.mostrarApenasAtivos' será 'true' e mostrará os ativos. Essa linha serve para quando esse check esteja ativo ele fique 'marcado' na tela.
+             checkTodos.checked = !state.mostrarApenasAtivos; //Se o checkbox 'todos' estiver 'checked', o estado temporário 'state.mostrarApenasAtivos' será 'false' e mostrará todos. Essa linha serve para quando esse check esteja ativo ele fique 'marcado' na tela.
+
+             lista.appendChild(divControles);
+        }
+
+        function renderizarUsuarios (usuario) {
+            return `<label for="${usuario.id}" data-id="${usuario.id}">Nome: ${usuario.nome}</label>`; //Criei a renderização dos usuários.
+        }
+
+        function criarCheckBox () {
+            return `<label for="checkar">Ver usuários Ativos</label>
+            <input class="checkar" id="checkar" type="checkbox">`; //Criei a renderização do Checkbox.
+        }
+
+        function botaoTodosUsuarios () {
+            return `<label for="todos">Ver Todos</label>
+            <input id="todos" type="checkbox">`; //Criei a renderização do botão que mostra todas as tarefas de novo.
+        }
+
+        function filtrarAtivos (usuario) {
+
+            const usuariosFiltrados = state.usuarios.filter(u => u.ativo === true); //Filtramos de 'usuários' somente os que possuem o 'ativo = true'. 
+
+            return usuariosFiltrados;
+        } 
+
+        lista.addEventListener("change", (e) => { //Usamos um evento de 'change' na lista, que é a delegação de eventos, isso para o clique no checkbox.
+
+            if(e.target.id === "checkar") { //Se o id do elemento que dispara o evento for 'checkar'.
+                state.mostrarApenasAtivos = true; //O estado temporário vira 'true' e mostra os ativos.
+            }
+            if(e.target.id === "todos") { //Se i id di elemento que dispara o evento for 'todos'.
+            state.mostrarApenasAtivos = false; //O estado temporário vira 'false' e mostra todos os usuários.
+            }
+            
+            renderizarTela();
+
+        })
+
+        renderizarTela();
+    </script>
+</body>
+</html>

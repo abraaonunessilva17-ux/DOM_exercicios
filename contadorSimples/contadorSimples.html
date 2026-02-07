@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Simples</title>
+    <link rel="stylesheet" href="css1/contadorSimples.css">
+</head>
+
+<body>
+    <h1>
+        Contador
+    </h1>
+    <p class="p">
+        O objetivo disso é somar + 1 ao valor  'zero' e subtrair - 1 do valo 'zero' clicando nos botões.
+    </p>
+
+    <div id="tela">
+        <p id="paragrafo1">Conteúdo</p>
+    </div>
+
+    <div class="controlador">
+        <a onclick=" somar(event)" class="somar">+</a>
+        <a onclick=" subtrair(event)"
+        class="subtrair">-</a>
+    </div>
+
+    <script>
+        //Edição de HTML/CSS.
+        const minhaTela = document.getElementById("tela") //Selecionando a tag id que será a tela.
+
+         minhaTela.classList.add('tela');
+         minhaTela.classList.remove('tela');
+         minhaTela.classList.toggle('tela');
+
+         minhaTela.style.backgroundColor = 'gray';
+         minhaTela.style.fontSize = '26px';
+
+         const paragrafo1 = document.getElementById('paragrafo1');
+
+         paragrafo1.style.color = 'white';
+
+
+         //Início da lógica do contador.
+
+         const paragrafoCont = document.getElementById('paragrafo1'); //Selecionamos somente essa tag porque as outras que são os botões terão seus eventos colocados direto na tag.
+
+        let numInicial = 0; //Variável para o número inicial que é zero.
+
+        function atualizarTela() {
+            paragrafoCont.innerText = numInicial; //Selecionamos 'paragrafoCont' e definimos seu texto sendo o valor de 'numInicial' que é 'zero'.
+        }
+
+        atualizarTela(); //Isso mostra o valor zero na tela, pois isso chama a função.
+
+        function somar () {
+            numInicial += 1; //Isso soma mais um número ào 'numInicial'
+
+            atualizarTela(); //estamos invocando a 'atualizarTela' dentro dessa função.
+        }
+        
+        function subtrair () {
+            numInicial -= 1; //Isso subtrai um número do numInicial.
+
+            atualizarTela(); //estamos invocando a 'atualizarTela' dentro dessa função.
+        }
+
+
+
+    </script>
+</body>
+</html>

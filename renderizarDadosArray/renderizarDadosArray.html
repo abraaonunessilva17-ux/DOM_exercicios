@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renderizar Dados A partir de Array</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Renderizar Dados A partir de Array</h1>
+    <p>Nesse exercício teremos uma tela com vários ítens, internamente esses ítens estão dentro de um array em forma de objetos, e nesse exercício estaremos renderizando esses valores para que eles sejam mostrados na tela. </p>
+    <p>Esse exercício treinará justamente o que sites como Netflix, Instagram e outros fazem quando ao serem abertos já aparecem conteúdos sem que tenha um clique do usuário para mostrá-los.</p>
+
+    <div id="divTela">
+
+        <p>Abaixo a renderização dos produtos internos.</p>
+        <div id="tela"><!--Aqui teremos os dados inseridos dinâmicamente.-->
+        </div>
+    </div>
+
+
+
+    <script>
+        //Selecionar tag div que receberá os textos dinâmicamente.
+        const tela = document.querySelector("#tela");
+
+        //Estado inicial com os valores/objetos dentro do array.
+        let produtos = [{nome: 'Mouse', preco: 50}, {nome: 'Teclado', preco: 100}, {nome: 'Notebook', preco: 3400}];
+
+        function renderizarTela() {
+            tela.innerHTML = ""; //Para limpar a tela.
+
+            produtos.forEach(item => { //Em cada ítem do estado/array 'produtos'.
+
+                const resultado =  `<h3>Nome: ${item.nome}</h3> <p>Preço: ${item.preco},00</p>`; //Criamos a const 'resultado' para armazenar a renderização, aqui cada ítem vai criar duas tags, uma 'h3' para o "nome" e uma 'p' para o preço.
+
+                tela.innerHTML += resultado; //Aqui adicionamos à tela pelo 'innerHTML' o 'resultado' com a renderização. Tem que ser dentro do forEach, pq se for fora a 'resultado' não existe.
+            });
+        }
+
+        renderizarTela(); //Invocamos a função para mostrar na tela do site.
+    </script>
+</body>
+</html>
+<!--Note que temos no nosso array/estado os objetos que são os dados a serem mostrados na tela. Note também que na função 'renderizarTela' renderizamos diretamente sem precisar de um 'map' ou 'filter' que são funções de Array e que servem para objetos neles, e isso foi possível porque nós usamos um 'forEach' e como o parâmetro 'item' já representa um objeto inteiro do array, então já possuímos acesso aos dados do objeto, como "nome" e "preco".-->

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Estado2</title>
+    <link rel="stylesheet" href="css1/estilosEstado2.css">
+</head>
+<body>
+    <h1>Exercício de Estado2</h1>
+    <p>Esse é o segundo exercício de estado, o que faremos é treinar mais uma forma de estado, o (Estado Numérico), criando um Contador de "Likes".</p>
+    <p>Nesse padrão, o estado não é apenas true/false, mas um número que cresce ou diminui.</p>
+    <p>Teremos um botão de "Joinha" e um número ao lado.</p>
+
+    <div class="conteudo">
+        <!--<button><img src="img/like.png"></button>
+        <p>Número que fica ao lado.</p>-->
+
+        <button><img src="img/like.png"></button>
+        <div class="contSpan"><span>Número que fica ao lado.</span></div>
+    </div>
+
+    <script>
+        //Selecionar botão like.
+        const like = document.querySelector("button");
+
+        //Selecionar <span> que mostrará os números.
+        const numberChange = document.querySelector("span");
+
+        numberChange.innerText = "0"; //Alteramos o texto original para '0'.
+
+        //Criar estado inicial.
+        let contadorLikes = 0;
+
+        function atualizarNumero () {
+            contadorLikes += 1; //Isso soma +1 ao contadorLikes
+        } //Função que altera o estado.
+
+        like.addEventListener("click", (e) => {
+            atualizarNumero(); //Invocando a função atualizar Número.
+
+            numberChange.innerText = `${contadorLikes} Likes`; //Usamos o innerText para alterar o texto do <span> para que este seja o valor do 'contadorLikes' depois de aumentado +1. OBS: podemos usar o 'contadorLikes' sem ${}, mas com ele podemos colocar texto.
+
+            /*if(contadorLikes >= 10) {
+                numberChange.style.backgroundColor = "red";
+                numberChange.style.color = "white";
+            }*/
+        })
+
+    </script>
+</body>
+</html>
+
+<!--Esse estudo foi sobre o 2° tipo de estado! o  Estado Acumulativo (Numérico). Você treinou isso com o Contador de Likes.-->

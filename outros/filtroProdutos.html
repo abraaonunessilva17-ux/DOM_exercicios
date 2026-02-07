@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro de Produtos</title>
+    <link rel="stylesheet" href="css1/">
+</head>
+<body>
+    <h1>Filtro de Produtos</h1>
+    <p>Criaremos um filtro de produtos "fixo", não dinâmico. Esse exercício treina estado derivado, render condicionado, eventos de input, função pura de filtro, separação de lógica / UI</p>
+
+    <input id="inputBusca" type="text" placeholder="Buscar produto..">
+    <select id="categoria">
+        <option value="todas">Todas</option>
+    </select>
+
+    <ul id=listaItens><!--Aqui ficarão os produtos.-->
+    </ul>
+
+    <p id="media">Media</p>
+
+    <script>
+        const inputBusca = document.querySelector("#inputBusca")
+        const select = document.querySelector("#categoria");
+        const lista = document.querySelector("#listaItens");
+        const mediaPreco = document.querySelector("#media");
+
+        const state = { 
+            produtos: [ //Estado original.
+                { id: 1, nome: "Teclado Mecânico", categoria: "Periféricos", preco: 350 },
+                { id: 2, nome: "Mouse Gamer", categoria: "Periféricos", preco: 180 },
+                { id: 3, nome:"Monitor 27", categoria: "Monitores", preco: 1200 },
+                { id: 4, nome: "Notebook", categoria: "Computadores", preco: 4500 }
+            ], 
+            filtroCategoria: "Todas", //Estado temporário que será alterado por um evento que alterará a DOM!
+            busca: "" //Estado temporário que será alterado por um evento que alterará a DOM! 
+        }
+
+        function calcularPrecoMedio (produtos) {
+            if(produtos.length === 0) { //Se a quantidade de produtos for igual a zero.
+                return 0 //Retorne zero.
+            }
+            const total = produtos.reduce((acumulador, produto) => acumulador + produto.preco, //Usamos reduce para criar soma do preço dos produtos. Aqui um preço de um produto se soma com o do outro.
+
+            0 //Valor do acumulador.
+        );
+            return total / produtos.length //Retornamos uma expressão que faz a divisão do total com a quantidade de produtos para ter a média.
+        }
+        
+        function renderizarTela() {
+            lista.innerHTML = ""; //Limpamos a tela antes de tudo.
+
+            const produtosFiltrados = filtrarProdutos(state.produtos, state.filtroCategoria, state.busca); //Invocamos a função 'filtrarPorCategoria' e passamos nela os 'argumentos' que vem do 'state.' Assim temos os produtos filtrados. E com isso mapeamos a palavra pesquisada que filtrará os produtos na tela, e também criamos o filtro nas categorias.
+
+            produtosFiltrados.forEach(produto => {
+                const li = document.createElement("li"); //Cria uma li a todos os produtos.
+
+                li.textContent = `Nome: ${produto.nome} - Categoria: ${produto.categoria} - Preço: ${produto.preco}`;
+
+                lista.appendChild(li);
+            })
+
+            const media = calcularPrecoMedio (produtosFiltrados); //ATENÇÃO, note que como argumento você chamou a outra função 'produtosFiltrados' acima, você poderia ter passado em vez disso um 'state.produtos', mas não seria coerente, pois o objetivo é tirar a média só dos PRODUTOS FILTRADOS!
+
+            mediaPreco.textContent = produtosFiltrados.length === 0 ? `Nenhum produto nesta categoria` :  `Preço médio: R$ ${media.toFixed(2).replace(".", ",")}`; //Aqui dizemos: Se produtosFiltrados está vazio, mostre "Nenhum produto nesta categoria..", isso acontece mesmo 'produtosFiltrados' estando vazio, pq como vimos em 'filtrarPorCategoria' tem caso onde é 'FILTRADO' mesmo quando o produto não tem uma categoria específica, e sim, "todas".
+        }
+
+        function obterCategorias(produtos) {
+            const categorias = produtos.map(p => p.categoria);
+            return ["Todas", ...new Set(categorias)]; //O map percorre o seu array de objetos e cria um novo array contendo apenas as strings das categorias. Se seus produtos são [{categoria: 'fruta'}, {categoria: 'limpeza'}, {categoria: 'fruta'}], o resultado será ['fruta', 'limpeza', 'fruta'].
+            //O new Set(). O Set é uma estrutura de dados do JavaScript que não permite valores duplicados. Quando você joga o array de categorias dentro dele, ele automaticamente deleta as repetições para que não tenha categorias de mesmo nome.
+            //return ["Todas", ...new Set(categorias)]; Aqui acontecem duas coisas: O ... (espalhamento) transforma o Set de volta em um Array comum. Você adiciona manualmente o item "Todas" no início da lista. Isso é útil para que o usuário tenha sempre a opção de "ver tudo" no seu filtro. Inclusive a 'Todas' que é uma 'categoria' geral.
+        }
+
+        function renderizarCategorias() {
+            select.innerHTML = ""; //Limpamos as options de select antes de renderizar.
+
+            const categorias = obterCategorias(state.produtos) //'categorias' armezena e invoca a função que 'cria as categorias', a 'obterCategorias' e como argumento para ela passa 'state.produtos'.
+
+            categorias.forEach(categoria => {
+                const option = document.createElement("option"); //Cada categoria cria uma tag 'option'.
+
+                option.value = categoria; //Precisamos definir o 'value' da tag option, pois é isso que vai ser passado para o JS. Ex: <option value="Eletrônico">
+                option.innerText = categoria; //Precisamos dizer que o texto 'visível' da categoria seja o nome dela.
+                select.appendChild(option);
+            })
+        }
+
+        function filtrarProdutos (produtos, filtroCategoria, busca) { //Para essa etapa precisamos filtrar os produtos tanto na tag de busca, quanto pela tag que seleciona as categorias.
+            const termoBusca = busca.toLowerCase(); //Localiza o termo buscado no input, e o converte para minúsculas.
+
+            return produtos.filter(p => p.nome.toLowerCase().includes(termoBusca)) //filtra o nome dos produtos que correspondem ao termo digitado na busca.
+
+            .filter(p => filtroCategoria === "Todas" || p.categoria === filtroCategoria); //Deixa passar o produto se: o filtro atual for ‘todas’ OU a categoria do produto for igual à categoria selecionada”. Ou seja, se qualquer condição for true, mostre o produto.
+        }
+
+        inputBusca.addEventListener("input", e => {
+         state.busca = e.target.value; //Aqui dizemos que 'state.busca', ou seja o 'estado teporário (busca)' é igual ao 'e.target.value', ou seja, o valor inserido no input de busca é o valor que corresponde ao 'state.busca'. Então temos aqui um 'evento' que altera o estado 'state.busca' e que com isso altera o DOM.
+          renderizarTela();
+         });
+
+        select.addEventListener("change", e => {
+        state.filtroCategoria = e.target.value; //Inserimos em 'select' um evento que permitirá que o filtro aconteça nas categorias. O 'state.filtroCategoria' que é outro estado tempo temporário do 'state', dizemos que ele é o 'e.target.value', ou as 'categorias' nele! Ou seja, aqui temos uma 'evento' que altera um estado 'state.filtroCategoria' e com isso altera a DOM!
+          renderizarTela();
+        });
+ 
+        renderizarTela(); //Invocamos a renderização na tela.
+        renderizarCategorias(); //Para mostrar as categorias na tela.
+    </script>
+</body>
+</html>
+<!--IMPORTANTE: Um truque prático pra quando for fazer sozinho
+
+Antes de escrever uma linha de código, responda isso no papel ou em comentário:
+// O que é fixo? R: Estado Principal.
+// O que muda com interação? R: Estado temporário.
+// O que é calculado? R: Algum dado do projeto.-->
+
+<!--SACADA IMPORTANTE: Só deve ficar no 'state' o que for ESTADO PRINCIPAL e ESTADO TEMPORÁRIO! O estado principal porque é o que mostra toda a tela original, e os estados temporários porque eles podem alterar o DOM! Se o estado temporário receberá um evento que alterará o DOM, então ele fica no state.-->

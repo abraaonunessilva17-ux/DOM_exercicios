@@ -1,0 +1,79 @@
+* {
+    box-sizing: border-box;
+} /*Sem essa regra, adicionar padding (espaçamento interno) ou border (borda) faz com que o elemento "cresça" e fique maior do que o tamanho que você definiu.*/
+
+body {
+    max-width: 350px;
+    margin: auto auto;
+    margin-top: 40px;
+    background-color: rgb(168, 247, 210);
+}
+
+h1 {
+    text-align: center;
+}
+
+.p {
+    text-align: center;
+}
+
+.tela {
+    background-color: rgb(154, 253, 154);
+    border: solid 2px black;
+    border-radius: 10px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.paragrafo1 {
+    color: blue;
+}
+
+.controlador {
+    margin-top: 20px;
+    height: 120px;
+    background-color: rgb(154, 253, 154);
+    display: flex;
+    justify-content: center; /* Centraliza no eixo principal (horizontal por padrão) */
+    align-items: center; /* Centraliza no eixo cruzado (vertical por padrão) */
+    border: solid 2px black;
+    border-radius: 10px;
+}
+
+.controlador .somar {
+    border: solid 1px black;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 20px;
+    background-color: rgb(85, 85, 85);
+    color: white;
+
+    cursor: pointer;
+    user-select: none; /* Evita que o usuário selecione o texto ao clicar rápido */
+    text-decoration: none;
+}
+
+.somar:hover {
+    background-color: rgb(43, 42, 42);
+}
+
+.controlador .subtrair {
+    margin-left: 20px;
+    border: solid 1px black;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: rgb(85, 85, 85);
+    color: white;
+
+    cursor: pointer;
+    user-select: none; /* Evita que o usuário selecione o texto ao clicar rápido */
+    text-decoration: none;
+}
+
+.subtrair:hover {
+    background-color: rgb(43, 42, 42);
+}

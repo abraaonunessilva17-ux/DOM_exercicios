@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Simples</title>
+    <link rel="stylesheet" href="css1/contadorSimples.css">
+</head>
+<body>
+    <h1>
+        Contador
+    </h1>
+    <p class="p">
+        Estou refazendo esse exercício para treinar o Js. 
+        O objetivo disso é somar + 1 ao valor  'zero' e subtrair - 1 do valo 'zero' clicando nos botões.
+    </p>
+
+    <div id="tela">
+        <p id="paragrafo1">Conteúdo</p>
+    </div>
+
+    <div class="controlador">
+        <a onclick=" somar(event)" class="somar">+</a>
+        <a onclick=" subtrair(event)" class="subtrair">-</a>
+    </div>
+    
+    <script>
+        //Edição de HTML/CSS.
+        const minhaTela = document.getElementById("tela") //Selecionando a tag id que será a tela.
+
+         minhaTela.classList.add('tela');
+         minhaTela.classList.remove('tela');
+         minhaTela.classList.toggle('tela');
+
+         minhaTela.style.backgroundColor = 'gray';
+         minhaTela.style.fontSize = '26px';
+
+         //Selecionando a tag 'p' que representará os números na tela.
+         const conteudoTela = document.getElementById('paragrafo1');
+
+         //Criando o contador, representará o valor 'zero' inicial! Isso é o nosso estado inicial.
+         let contador = 0;
+ 
+         function atualizarTela () {
+             conteudoTela.innerText = contador; //Para alterar o texto do conteúdo para o valor 'zero' do contador.
+             conteudoTela.style.color = "white";
+        }
+
+        atualizarTela(); //Invocamos essa função para mostrar o valor zero na tela.
+
+        //Criar a função que soma.
+        function somar () {
+            contador += 1; //Para adicionar mais um número ao contador.
+
+            atualizarTela(); //Para atualizar a tela sempre que somar.
+        }
+
+        //Criar a função que subtrai.
+        function subtrair () {
+            contador -= 1; //Para subtrair mais um número ao contador.
+
+            atualizarTela(); //Para atualizar a tela sempre que subtrair.    
+        }
+
+
+    </script>
+</body>
+</html>

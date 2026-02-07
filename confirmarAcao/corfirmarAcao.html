@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Ação</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Confirmar Ação</h1>
+    <p>Nessa tarefa treinarei algo muito usado em Softwares Profissionais. A grande sacada aqui é que o JavaScript precisa "pausar" uma intenção do usuário e guardá-la em uma sala de espera.</p>
+
+    <p>Para fazer isso usaremos algo chamado O "Estado Temporário" (O ID em espera), nesse exercício teremos uma lista de tarefas com um botão de remover em cada uma, e diferente do que fizemos até agora onde o botão remove a tarefa direto, dessa vês teremos um 'modal/popup' que perguntará se queremos confirmar a exclusão.</p>
+
+    <div id="secao1">
+        <form id="formulario">
+            <input type="text" id="campoTarefas" placeholder="Insira sua tarefa..">
+
+            <div>
+                <button type="submit" id="adicionar">Adicionar</button>
+            </div>
+
+            <p id="aviso"></p>
+
+            <input type="search" id="campoBuscar" placeholder="Buscar tarefa..">
+            
+        </form>
+
+        <ul id="listaTarefas"><!--Aqui ficará a lista de tarefas que serão criadas de forma dinâmica.-->
+        </ul>
+    </div>
+
+    <div id="overlay"></div>
+
+    <div id="modal"><!--O modal estará com 'display: none' e só aparecerá quando clicarmos no botão de 'Remover' ítem da lista.-->
+        <p>Você deseja mesmo remover essa tarefa?</p>
+
+        <div id="butInternos">
+        <button id="nao">Não remover</button>
+        <button id="sim">Confirmar</button>
+        </div>
+
+    </div>
+    
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input de tarefa.
+        const input = document.querySelector("#campoTarefas");
+
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag input de busca/filtro.
+        const inputBuscar = document.querySelector("#campoBuscar");
+
+        //Selecionando tag ul que mostrará a lista de tarefas.
+        const ulLista = document.querySelector("#listaTarefas");
+
+        //Selecionado tag div que representa o overlay.
+        const overlay = document.querySelector("#overlay");
+
+        //Selecionando botão de confirmar.
+        const confirmar = document.querySelector("#sim")
+
+        //Selecionar botão de não confirmar.
+        const naoRemover = document.querySelector("#nao");
+
+        //Selecionando tag div que representa o modal.
+        const modal = document.querySelector("#modal");
+
+        //Estado que armazenará as tarefas.
+        let tarefas = [];
+
+        //Estado que mostrará qual tarefa deve ser mostrada/buscada.
+        let tarefaBuscada = "";
+
+        //Estado temporário que armazena a tarefa que vai ser analizada pelo modal.
+        let tarefaAnalisada = null;
+
+        form.addEventListener("submit", (e) => {
+             e.preventDefault();
+
+             const campoInput = input.value.trim(); //Capturamos o valor inserido no campo input, mesmo que este tenha espaços em branco. O dado que vem de uma tag input sempre é uma string.
+
+             if(campoInput === "") {
+                aviso.innerText = `Insira uma tarefa válida!`; //Um aviso caso o campo input esteja vazio.
+                return; //Isso encerra essa parte.
+             }
+             aviso.innerText = ""; //Isso remove o aviso caso o input tenha uma tarefa válida.
+
+             const objetoTarefa = {
+                texto: campoInput,
+                id: Date.now() //Esse id adiciona um valor único à nossa tarefa, e essa identficação será usada para o botão remover da lista.
+             };
+
+             tarefas.push(objetoTarefa);
+
+             //Função renderizar ficará aqui.
+             renderizarTela();
+        })
+
+        function renderizarTela () {
+             ulLista.innerHTML = ""; //Isso limpa a tela antes de tudo.
+
+             const tarefaEncontrada = tarefas.filter(t => t.texto.toLowerCase().includes(tarefaBuscada)); //tarefaEncontrada é a cópia de 'tarefas', e ele filtra 'tarefas' para pegar somente os ítens que o seu 'texo' estão inclusos na variável/estado 'mostrarTarefa'.
+
+             tarefaEncontrada.forEach(tarefa => {
+                const li = document.createElement("li"); //Criamos uma tag 'li' que representará nossas tarefas para cada 'tarefa' criada.
+
+                li.innerHTML = `<div class="divRender">
+                    <p>${tarefa.texto}</p>
+                    <button onclick="abrirModal(${tarefa.id})">Remover</button>
+                    </div>`;
+
+                ulLista.appendChild(li);
+             }); 
+        }
+
+        window.abrirModal = (id) => { //Aqui essa função sabe qual é a tarefa que será apagada pelo 'id' dela.
+            modal.style.display = 'block'; //Isso abre o modal/popup.
+            overlay.style.display = "block"; //Isso abre a div ovelay, que faz o fundo ficar escuro.
+            tarefaAnalisada = id; //Guarda o 'id' da tarefa que será analizada, e o 'id' dela se refere ao da tarefa correta, pois esse 'abrirModal' já re relaciona com o botão 'remover' da lista. OBS: Quando essa função de abrir modal acontece, nesse momento a variável global 'tarefaAnalisada' é atualizada com o ID tarefa! Por isso o botão 'confirmar' reconhece isso.
+        }
+
+        inputBuscar.addEventListener("input", (e) => {
+            tarefaBuscada = e.target.value.toLowerCase().trim(); //Nosso estado 'tarefaBusacada' que estava vazia, agora é igual ao elemento que aciona o evento de input, ou seja a própria tag 'inputBuscar'. O que significa que o valor inserido em 'inputBuscar' é que vai ser a tarefaBuscada. E esse dado está em minúsculo e aceita espaços em branco.
+
+            renderizarTela(); //Invocamos renderizarTela para que assim que a 'tarefaBuscada' seja encontrada, a tela mostre justamente ela.
+
+        })
+
+        confirmar.addEventListener("click", (e) => {
+            tarefas = tarefas.filter(t => t.id !== tarefaAnalisada); //Filtramos o array principal 'tarefas' para retirar dele somente a tarefaAnalizada. OBS: Aqui tarefaAnalizada já está com o valor ID da tarefa, e é variável global, por isso pôde ser usada aqui.
+
+            tarefaAnalizada = null; //Isso manda de novo para 'null' a variável que armazena a tarefa a ser apagada, ou seja, limpa o estado temporário, é uma boa prática.
+
+            modal.style.display = "none"; //Para fechar o modal.
+            overlay.style.display = "none"; //Para fechar o overlay.
+            renderizarTela(); //Para renderizar a tela novamente e mostrar exatamente com está internamente.
+
+        })
+
+        naoRemover.addEventListener("click", (e) => {
+            tarefaAnalisada = null; //Isso manda de novo para 'null' a variável que armazena a tarefa a ser apagada, ou seja, limpa o estado temporário, é uma boa prática.
+
+            modal.style.display = "none";
+            overlay.style.display = "none";
+        })
+    </script>
+</body>
+</html>

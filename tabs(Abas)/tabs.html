@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabs (Abas)</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+
+</head>
+<body>
+    <h1>Tabs (Abas)</h1>
+    <p>Nesse exercício estarei criando um menu de abas dinâmicas, onde cada botão abrirá uma seção com um conteúdo diferente.</p>
+
+    <div class="secao1">
+        <div data-css="aba" class="selecionada">conteúdo1</div>
+        <div data-css="aba" class="">conteúdo2</div>
+        <div data-css="aba" class="">conteúdo3</div>
+        <div data-css="aba" class="">conteúdo4</div>
+
+        <div data-css="divCont" id="contUm" class="ativa">O conceito de Estratégia do Grego -- Strategia.</div>
+        <div data-css="divCont" id="contDois" class="">Em latin --Strategi.</div>
+        <div data-css="divCont" id="contTres" class="">Em inglês --Strategy</div>
+        <div data-css="divCont" id="contQuatro" class="">Em espanhol --Estrategia.</div>
+    </div>
+    
+    <script>
+        //Selecionar os botões/abas.
+        const abas = document.querySelectorAll('[data-css="aba"]');
+
+        //Selecionar as divs de Conteúdos.
+        const conteudos = document.querySelectorAll('[data-css="divCont"]');
+
+
+        abas.forEach((abaClicada, index) => { //Usei o forEach em 'abas' para aplicar o evento de click em cada 'aba', não dá pra fazer o 'addEventListener' direto em uma lista.
+            
+            abaClicada.addEventListener('click', (e) => { //Aqui usei o parâmetro 'abaClicada' que é a aba individual, e agora sim aplico o 'addEventListener' de click. OBS: Se estou aplicando o evento de 'click' em 'abaClicada' então essa já representa a aba que foi clicada.
+                e.preventDefault(); //Isso previne o comportamento padrão.
+
+                abas.forEach(item => {
+                    item.classList.remove('selecionada'); //Usamos o 'forEach' em 'abas' para remover a classe 'selecionada' de todas as abas. Pois à frente iremos selecionar só uma.
+
+                    if (item === abaClicada) {
+                    // Se o item que o loop está percorrendo é o mesmo que eu cliquei
+                    item.style.backgroundColor = 'red';
+                    } else {
+                    // Todos os outros itens da lista que NÃO são o que eu cliquei
+                    item.style.backgroundColor = 'orange';} })
+
+                abaClicada.classList.add('selecionada'); //Aqui o 'abaClicada' já representa a aba que foi clicada, por isso adicionamos a classe 'selecionada' justamente nela. Isso irá fazer com que somente uma aba receba a classe 'selecionada'.
+
+                conteudos.forEach(conteudo => {
+                    conteudo.classList.remove('ativa'); //O forEach aqui passa por todas as divs de conteúdo e remove a classe 'ativa' que é a que mostra o conteúdo na tela, ou seja, isso retira todos os conteúdos da tela.
+                });
+
+                conteudos[index].classList.add('ativa'); //Aqui estamos pegando o 'índice/index' da aba selecionada! Pois no forEach que fizemos no topo nós adicionamos ele, ele serviu para pegar o índice junto com o elemento da aba. E aqui nós juntamos a aba ao conteúdo pelo índice.
+            })
+        })
+
+        /*abas.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            abas.forEach(item => {
+                abas.classList.remove('selecionada')
+            })
+        })*/
+
+        
+    </script>
+</body>
+</html>
+
+<!--INSIGHTS DO EXERCÍCIO
+Fiz uma seleção de tags <div> que representam as abas, mas ao criar uma seleção com elas usando 'querySelectorAll' eu criei uma NodeList, e tentei criar um só evento de click para todas essas abas! Mas deu erro! Pois não dá pra usar 'addEventListener' em uma lista! Somente em elementos individuais, por isso tive que usar um 'forEach' para inserir o evento de click em cada aba.
+
+Tem duas formas de fazer as tabs, uma delas foi a que usei no exercício que é a pegar no 'forEach' o elemento no caso a aba e o seu 'índex', e usei isso para sincronizar com cada <div> de conteúdo, fazendo assim, o JS entende que a 1° aba deve se relacionar com a 1° div de conteúdo! Mas se tivéssemos uma 'tab' bem maior, essa estratégia não é interessante, deveríamos adotar outra abordagem, seria a dos 'atributos' e 'id's que relacionariam as abas e as <div>s de conteúdo.
+-->

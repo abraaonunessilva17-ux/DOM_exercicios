@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario com Erros 2</title>
+    <link rel="stylesheet" href="css1/estilos2.css">
+</head>
+<body>
+    <h1>Formulário com Erros 2</h1>
+    <p id="inicioP">Nesse exercício teremos mais um formulário para validarmos seus dados, mas dessa vez a validação dos campos ocorrerá de maneira instantânea na tela, se preencher de forma errada será informado o erro em tempo real, e se os erros forem corrigidos a mensagem de erro sumirá, e ao fim, o botão só ficará disponível para o clique se todos os campos estiverem validados. Esse exercício mostra como uma validação profissional ocorre no frontEnd.</p>
+
+
+    <div id="secaoUm">
+        <form id="formulario" novalidate spellcheck="false"><!--novalidate impede a validação dos campos input nativa do HTML.-->
+            <label for="inputNome">Nome</label>
+            <input id="inputNome" name="inputNome" type="text" placeholder="Insira seu nome">
+
+            <p id="avisoNome" class="aviso">Erro no nome.</p>
+
+            <label for="inputSobrenome">Sobrenome</label>
+            <input id="inputSobrenome" name="inputSobrenome" type="text" placeholder="Insira seu sobrenome">
+
+            <p id="avisoSobrenome" class="aviso">Erro no sobrenome.</p>
+
+            <label for="inputEmail">E-mail</label>
+            <input id="inputEmail" name="inputEmail" type="email" placeholder="Seu melhor e-mail aqui.">
+
+            <p id="avisoEmail" class="aviso">Erro no e-mail.</p>
+
+            <label for="inputIdade">Idade</label>
+            <input id="inputIdade" name="inputIdade" type="number" placeholder="Insira sua idade">
+
+            <p id="avisoIdade" class="aviso">Erro na idade.</p>
+
+            <button id="enviar">Enviar</button>
+        </form>
+
+        <ul id="ulLista"><!--Tag que receberá a lista de dados do formulário.-->
+        </ul>
+    </div>
+
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag inputNome.
+        const inputNome = document.querySelector("#inputNome");
+
+        //Selecionando tag avisoNome.
+        const avisoNome = document.querySelector("#avisoNome");
+
+        //Selecionando tag inputSobrenome.
+        const inputSobrenome = document.querySelector("#inputSobrenome");
+
+        //Selecionando tag avisoSobrenome.
+        const avisoSobrenome = document.querySelector("#avisoSobrenome");
+
+        //Selecionando tag inputEmail.
+        const inputEmail = document.querySelector("#inputEmail");
+
+        //Selecionando tag avisoNome.
+        const avisoEmail = document.querySelector("#avisoEmail");
+
+        //Selecionando tag inputIdade.
+        const inputIdade = document.querySelector("#inputIdade");
+
+         //Selecionando tag avisoIdade.
+         const avisoIdade = document.querySelector("#avisoIdade");
+
+        //Selecionado tag button.
+        const enviar = document.querySelector("#enviar");
+
+        //Selecionando tag ul que mostrará os dados do formulário.
+        const ulLista = document.querySelector("#ulLista");
+
+        //Estado de coleção que armazenará os valores do formulário.
+        let dados = [];
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); 
+
+            //Mapear campos.
+            const campoNome = inputNome.value;
+            const campoSobrenome = inputSobrenome.value;
+            const campoEmail = inputEmail.value;
+            const campoIdade = inputIdade.value;
+
+            if(validarCampos() === true) {
+                //Criar objeto para o array/estado.
+            const objetoDados = {
+                nome: campoNome,
+                sobrenome: campoSobrenome,
+                email: campoEmail,
+                idade: campoIdade
+            }
+
+            dados = []; //Apenas para que um envio de dados sempre limpe o anterior na tela.
+
+            //Inserindo objeto no array/estado.
+            dados.push(objetoDados); 
+
+            //aqui terei a renderização.
+            renderizarTela();
+            }
+        })
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+ 
+            dados.forEach(dado => {
+                const li = document.createElement("li"); 
+
+                const pNome = document.createElement("p");
+                pNome.innerText = dado.nome; //Dando a pNome o valor do campoNome do objeto/array.
+
+                const pSobrenome = document.createElement("p");
+                pSobrenome.innerText = dado.sobrenome; 
+
+                const pEmail = document.createElement("p");
+                pEmail.innerText = dado.email;
+
+                const pIdade = document.createElement("p");
+                pIdade.innerText = dado.idade;
+
+                li.appendChild(pNome);
+                li.appendChild(pSobrenome);
+                li.appendChild(pEmail);
+                li.appendChild(pIdade);
+
+                ulLista.appendChild(li); 
+                //OBS: Isso tudo é a mesma coisa que criar a renderização via string.
+            })
+        }
+
+        inputNome.addEventListener("input", (e) => {
+             const valor = inputNome.value.trim(); //Captura o valor do input pra usar nas validações de forma melhor.
+
+             if(valor.length < 5) {
+                avisoNome.style.display = "block";
+                avisoNome.innerText = `O nome dever ter mais de 4 letras`;
+                return //O código encerra aqui.
+             }
+              else if (/\d/.test(valor)) {
+                avisoNome.style.display = "block";
+                avisoNome.innerText = `Insira apenas letras `;
+                return //O código encerra aqui.
+             }
+ 
+             avisoNome.style.display = "none"; //Se for validado o avisoNome some.
+             avisoNome.innerText = ""; //Se for validado o avisoNome é limpo.
+        });
+
+        inputSobrenome.addEventListener("input", (e) => {
+             const valor = inputSobrenome.value.trim(); //Captura o valor do input pra usar nas validações de forma melhor.
+
+             if(valor.length < 5) {
+                avisoSobrenome.style.display = "block";
+                avisoSobrenome.innerText = `O nome dever ter mais de 4 letras`;
+                return; //O código encerra aqui.
+             } else if (/\d/.test(valor)) {
+                avisoSobrenome.style.display = "block";
+                avisoSobrenome.innerText = `Insira apenas letras `;
+                return; //O código encerra aqui.
+             }
+ 
+             avisoSobrenome.style.display = "none"; //Se for validado o avisoSobrenome some.
+             avisoSobrenome.innerText = ""; //Se for validado o avisoSobrenome é limpo.
+        });
+
+        inputEmail.addEventListener("input" , (e) => {
+            const valor = inputEmail.value; //Captura o valor do input pra usar nas validações de forma melhor.
+
+            if(valor.length < 11) {
+                avisoEmail.style.display = "block";
+                avisoEmail.innerText = `O e-mail deve ter mais de 9 caracteres.`
+                return; //O código encerra aqui.
+            }
+            else if(!valor.includes("@")) {
+                avisoEmail.style.display = "block";
+                avisoEmail.innerText = "Insira o @ para que seja um e-mail válido ";
+                return; //O código encerra aqui.
+            }
+
+            avisoEmail.style.display = "none"; //Se for validado o avisoEmail some.
+            avisoEmail.innerText = ""; //Se for validado o avisoEmail é limpo.
+        });
+
+        inputIdade.addEventListener("input", (e) => {
+            const valor = inputIdade.value; //Captura o valor do input.
+
+            if(valor <= 0) {
+                avisoIdade.style.display = "block";
+                avisoIdade.innerText = "Idade mínima: 0.";
+                return //O código encerra aqui.
+            }
+            else if(valor > 119) {
+                avisoIdade.style.display = "block";
+                avisoIdade.innerText = "Idade máxima: 120";
+                return; //O código encerra aqui.
+            }
+
+            avisoIdade.style.display = "none"; //Se for validado o avisoIdade some.
+            avisoIdade.innerText = ""; //Se for validado o avisoIdade é limpo.
+        });
+
+        //Abaixo função para validar se os campos estão corretos antes de tudo ser renderizado na tela.
+        function validarCampos() {
+            let validado = true; //Estado para assumir que estão validados no início.
+
+            const valorNome = inputNome.value.trim(); //Para pegar os dados do campo inputNome com mais facilidade.
+
+            if(valorNome.length < 5) {
+                avisoNome.style.display = "block";
+                avisoNome.innerText = `O nome dever ter mais de 4 letras`;
+                validado = false; //Aqui mostra erro se o dado não seguir a condição, o 'false' não deixa o dado ir adiante.
+            } else if(/\d/.test(valorNome)) {
+                avisoNome.style.display = "block";
+                avisoNome.innerText = `Insira apenas letras `;
+                validado = false; //Dado não vai adiante.
+            } else {
+                avisoNome.style.display = "none";
+                avisoNome.innerText = "";
+            }
+
+            const valorSobrenome = inputSobrenome.value.trim(); //Para pegar os dados do campo inputSobrenome com mais facilidade.
+
+            if(valorSobrenome < 5) {
+                avisoSobrenome.style.display = "block";
+                avisoSobrenome.innerText = `O nome dever ter mais de 4 letras`;
+                validado = false; //Dado não vai adiante.
+            } if(/\d/.test(valorSobrenome)) {
+                avisoSobrenome.style.display = "block";
+                avisoSobrenome.innerText = `Insira apenas letras `;
+                validado = false; //Dado não vai adiante.
+            } else {
+                avisoSobrenome.style.display = "none";
+                avisoSobrenome.innerText = "";
+            }
+
+            const valorEmail = inputEmail.value; //Para pegar os dados do campo inputEmail com mais facilidade.
+
+            if(valorEmail.length < 11) {
+                avisoEmail.style.display = "block";
+                avisoEmail.innerText = `O e-mail deve ter mais de 9 caracteres.`;
+                validado = false; //Dado não vai adiante.
+            } if(!valorEmail.includes("@")) {
+                avisoEmail.style.display = "block";
+                avisoEmail.innerText = "Insira o @ para que seja um e-mail válido ";
+                validado = false; //Dado não vai adiante.
+            } else {
+                avisoEmail.style.display = "none";
+                avisoEmail.innerText = "";
+            }
+
+            const valorIdade = inputIdade.value;  //Para pegar os dados do campo inputEmail com mais facilidade.
+
+            if(valorIdade <= 0) {
+                avisoIdade.style.display = "block";
+                avisoIdade.innerText = "Idade mínima: 0.";
+                validado = false; //Dado não vai adiante.
+            } if(valorIdade > 119) {
+                avisoIdade.style.display = "block";
+                avisoIdade.innerText = "Idade máxima: 120";
+                validado = false; //Dado não vai adiante.
+            } else {
+                avisoIdade.style.display = "none";
+                avisoIdade.innerText = "";
+            }
+
+            return validado; //Aqui estamos retornando tudo como 'validado = true', pois se os dados chegarem nesse ponto já está tudo ok.
+        }
+
+
+    </script>
+    
+</body>
+</html>

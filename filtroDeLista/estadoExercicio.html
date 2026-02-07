@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Estado</title>
+    <link rel="stylesheet" href="css1/estilosEstado.css">
+</head>
+<body>
+    <h1>Exercício de Estado</h1>
+    <p>Esse exercício é para teinar o 'estado' no DOM, e por isso criei o sistema de 'Dark Mode', que deixa a página escura conforme clicamos no botão 'Dark/Mode'.</p>
+
+    <div id="players">
+    </div>
+
+    <div id="divBotao">
+        <button>Dark Mode</button>
+    </div>
+    
+    <script>
+        //Selecinando a div que recebe as imgs.
+        const divImg = document.querySelector("#players"); 
+
+        //Selecionando a 1 imagem.
+        const imagem1 = document.createElement("img");
+        imagem1.src = "img/ronaldinho_gol.jpg"; //Localizando a img.
+
+        imagem1.style.width = "200px"; //Setando a largura dela.
+
+        divImg.appendChild(imagem1); //Inserindo a imagem1 na div.
+
+        //Selecionando a 2 imagem.
+        const imagem2 = document.createElement("img");
+        imagem2.src = "img/Messi_inter_miami.webp"; //Localizando a img.
+
+        imagem2.style.width = "200px"; //Setando a largura dela.
+
+        divImg.appendChild(imagem2); //Inserindo a imagem1 na div.
+
+        //Selecionando a 3 imagem.
+        const imagem3 = document.createElement("img");
+        imagem3.src = "img/Gabigol-Flamengo-Atletico-Copa-Brasil-Final-e1731273424425.webp"; //Localizando a img.
+
+        imagem3.style.width = "200px"; //Setando a largura dela.
+
+        divImg.appendChild(imagem3); //Inserindo a imagem1 na div.
+
+        //Selecionando a 4 imagem.
+        const imagem4 = document.createElement("img");
+        imagem4.src = "img/cristiano-ronaldo-al-nassr-e1738614469513.webp"; //Localizando a img.
+
+        imagem4.style.width = "200px"; //Setando a largura dela.
+
+        divImg.appendChild(imagem4); //Inserindo a imagem1 na div.
+
+        //Selecionando o botão Dark Mode
+        const darkMode = document.querySelector("button");
+
+        //Selecionando h1 título.
+        const titulo = document.querySelector("h1");
+
+        //Selecionando tag  'p'.
+        const paragrafo = document.querySelector("p");
+
+        //Criando o estado.
+        let modoEscuro = false;
+
+        function alterarEstado () {
+            modoEscuro = !modoEscuro; //Usamos a negação lógica (!) para inverter valores, se fizesse 'modoEscuro = true' nunca alternaria.
+        } //Função para alterar o estado.
+
+        darkMode.addEventListener("click", (e) => {
+            alterarEstado(); //Precisamos invocar a função que altera o estado antes.
+
+           if(modoEscuro === true) {
+                document.body.style.backgroundColor = "black"; //Para mudar a cor do fundo pra preto.
+                darkMode.style.backgroundColor = "white"; //Para mudar a cor do botão para branco.
+                darkMode.style.color = "black"; //Para mudar a cor do texto do botão preto.
+                titulo.style.color = "white"; //Para mudar a cor do titulo para preto.
+                paragrafo.style.color = "white"; //Para mudar a cor do paragrafo para branco.
+            } else {
+                document.body.style.backgroundColor = "white"; //Para mudar a cor do fundo pra branco.
+                darkMode.style.backgroundColor = "black"; //Para mudar a cor do botão para preto.
+                darkMode.style.color = "white"; //Para mudar a cor do texto do botão para branco.
+                titulo.style.color = "black"; //Para mudar a cor do titulo para branco.
+                paragrafo.style.color = "black"; //Para mudar a cor do paragrafo para preto.
+            }
+           
+        });
+
+
+    </script>
+</body>
+</html>
+<!--Porque invoquei a função que altera o estado antes do if-else?
+
+1. O roteiro do erro (Se você não invocasse a função)
+Estado inicial: modoEscuro começa como 'false'.
+
+Usuário clica no botão.
+
+O if pergunta: "O modoEscuro é true?".
+
+Resposta: "Não, ainda é false".
+
+Resultado: Ele executa o else (pintando a tela de branco, que já é a cor atual). Nada muda na tela.
+
+2. O roteiro correto (Invocando antes)
+Para o if tomar a decisão certa, a realidade (o valor da variável) precisa ser atualizada antes da pergunta ser feita.
+
+Estado inicial: modoEscuro é false.
+
+Usuário clica.
+
+Ação 1 (alterarEstado): A função roda e transforma o false em true. Agora a realidade mudou.
+
+Ação 2 (O if): Ele pergunta: "O modoEscuro é true?".
+
+Resposta: "Sim, acabou de mudar!".
+
+Resultado: Ele executa o bloco do Dark Mode e a tela fica preta.-->
+
+<!--Esse estudo foi sobre o 1° tipo de estado! o  Estado Binário (Booleano). Você treinou isso com o Dark Mode (Toggle).-->

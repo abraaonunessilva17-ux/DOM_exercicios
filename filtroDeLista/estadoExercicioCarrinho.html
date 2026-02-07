@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício do Carrinho de Compras</title>
+    <link rel="stylesheet" href="css1/carrinho.css">
+</head>
+<body>
+    <h1>Exercício do Carrinho de Compras</h1>
+    <p>Esse exercício é para misturar os 3 pilares de "estado" na programação com JS.</p>
+    <p>🛒 O Cenário: Compra de Camiseta Personalizada.
+        Você tem um produto (Camiseta). O usuário precisa escolher o tamanho (P, M ou G) e a quantidade. O botão de "Finalizar Compra" só deve funcionar se um tamanho tiver sido escolhido.</p>
+
+    <div class="secao1">
+        <p id="textCamisaTamanho">Tamanho da camisa</p>
+
+        <div class="divTamanho">
+        <button id="butTamanho">P</button>
+        <button id="butTamanho">M</button>
+        <button id="butTamanho">G</button>
+        </div>
+
+        <div class="divQtd"><p>Quantidade: </p>
+            <span>1</span>
+        </div>
+
+        <div class="divBotMaisMenos">
+        <button id="mais">+</button>
+        <button id="menos">-</button>
+        </div>
+
+        <p id="resumo">Você está levando</p>
+
+        <div class="divFinalizar"><button id="botFinalizar">Finalizar Compra</button></div>
+
+        <script>
+            //Selecionar tag p que mostra o tamanho.
+            const mostrarTamanho = document.querySelector("#textCamisaTamanho");
+
+            //Selecionar botões de tamanho.
+            const tamanhos = document.querySelectorAll("#butTamanho");
+            
+            //Selecionar número da quantidade.
+            const quantidadeNum = document.querySelector("span");
+
+            //Selecionar botão de somar quantidade.
+            const botaoMais = document.querySelector("#mais");
+            
+            //Selecionar botão de subtrair quantidade.
+            const botaoMenos = document.querySelector("#menos");
+
+            //Selecionar texto de resumo.
+            const resumo = document.querySelector("#resumo");
+
+            //Selecionar botão de finalizar.
+            const finalizar = document.querySelector("#botFinalizar");
+
+            //Estado dos botões de tamanho.
+            let tamanho = "";
+
+            //Abaixo é o código pra selecionar o tamanho da camisa.
+            tamanhos.forEach(botao => { //Aqui o forEach para inserir o evento de click em todos os botões, isso pq tamanhos é uma NodeList.
+                botao.addEventListener("click", (e) => { //Adicionamos evento de 'click' para todos 'botões' de 'tamanhos'.
+                   tamanhos.forEach(btn => { //Outro forEach para inserir em todos os botões de 'tamanhos'.
+                    btn.style.backgroundColor = ""; //Inserimos nos botões um css para resetar a cor de destaque que ficará só no botão clicado.
+                   })
+
+                   tamanho = e.target.innerText; //Dizemos que o estado é igual ao elemento que dispara o evento, o (e.target), e usamos o 'innerText' para pegar também o texto desse elemento.
+
+                   mostrarTamanho.innerText = `Tamanho da camisa: ${tamanho}`; //Alteramos o texto de 'mostrarTamanho' para uma template string com o valor do 'estado' ao ser clicado.
+                   e.target.style.backgroundColor = "red"; //Adicionamos a cor "red" ao elemento/botão que ativa o evento.
+
+                   finalizarTudo(); //Invocamos essa função para que tudo o que fizemos funcione, isso porque temos outros eventos e uma função abaixo ainda.
+                })
+            })
+
+            //Abaixo é o estado que guarda a quantidade mínima de camisas.
+            let quantidade = 1;
+
+            //Abaixo, função pra adicionar +1 na quantidade de camisas.
+            function adicionarMaisUm () {
+                quantidade += 1;
+            }
+
+            //Abaixo, função para subtrair -1 na quantidade de camisas.
+            function subtrairMenos1 () {
+                quantidade -= 1;
+            }
+
+            //Abaixo temos o evento de click para somar mais 1.
+            botaoMais.addEventListener("click", (e) => {
+                adicionarMaisUm(); //Invocamos a função de 'adicionarMaisUm' que altera o estado para +1 sempre que clicado.
+
+                quantidadeNum.innerText = `${quantidade}`; //Atualizamos o número que mostra a quantidade, usando o template string que contém o valor do estado 'quantidade' alterado com +1.
+
+                /*resumo.innerText = `Você está levando ${quantidade} camisas no tamanho ${tamanho}`;*/
+
+                finalizar.style.backgroundColor = "green"; //Colocamos a cor verde no botão de 'finalizar Compra' sempre que o tamanho é adicionado.
+
+                finalizarTudo(); //Invocamos essa função para que tudo o que fizemos funcione, isso porque temos outros eventos e uma função abaixo ainda.
+            })
+
+            //Abaixo temos o evento de click para subtrair menos 1.
+            botaoMenos.addEventListener("click", (e) => {
+                /*subtrairMenos1();*/
+
+                if(quantidade > 1) { //If para impedir que a quantidade seja menor que 1. 'quantidade > 1' quer dizer, que só funciona se quantidade for acima de 1.
+                    quantidade -= 1; //Se quantidade for > 1, então a quantidade irá reduzir -1.
+                }
+
+                quantidadeNum.innerText = `${quantidade}`; //Atualizamos o número que mostra a quantidade, usando o template string que contém o valor do estado 'quantidade' alterado com -1.
+
+                /*resumo.innerText = `Você está levando ${quantidade} camisas no tamanho ${tamanho}`;*/
+
+                finalizar.style.backgroundColor = "green"; //Colocamos a cor verde no botão de 'finalizar Compra' sempre que o tamanho é adicionado.
+
+                finalizarTudo(); //Invocamos essa função para que tudo o que fizemos funcione, isso porque temos outros eventos e uma função abaixo ainda.
+            })
+
+            function finalizarTudo () {
+                if(tamanho === "") { //Se o estado 'tamanho' for 'vazio', ou seja, se não adicionar um tamanho.
+                 resumo.innerText = `Insira um tamanho!`; //O resumo dirá "Insira um tamanho!"
+                } else {
+                    resumo.innerText = `Você está levando ${quantidade} de camisas no tamanho ${tamanho}`; //Se não, mostrará esse resumo.
+                }
+            }
+            
+            
+        </script>
+    </div>
+</body>
+</html>

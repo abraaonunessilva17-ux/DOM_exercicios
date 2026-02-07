@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css1/estilos2.css">
+</head>
+
+<body>
+    <h1>Crud + Filtro + Estado 2</h1>
+    <p>Agora terei uma tarefa de Estado Composto. Estando no nível Intermediário+, minha aplicação precisa lidar com múltiplas verdades ao mesmo tempo. Imaginando que tenho tem dois potes:</p>
+
+    <p>Pote A (Dados): Contém todas as minhas tarefas originais. Pote B (Filtro): Contém o termo que o usuário está digitando na busca (ex: "estudar").</p>
+
+    <p>O "Estado Composto" é a combinação dessas duas informações para decidir o que aparece na tela.</p>
+
+    <div id="secao1">
+        <form id="formulario">
+            <input type="text" id="campoTarefas" placeholder="Insira sua tarefa..">
+
+            <div>
+                <button type="submit" id="adicionar">Adicionar</button>
+            </div>
+
+            <p id="aviso"></p>
+
+            <input type="search" id="campoBuscar" placeholder="Buscar tarefa..">
+            
+        </form>
+
+        <ul id="listaTarefas"><!--Aqui ficará a lista de tarefas que serão criadas de forma dinâmica.-->
+        </ul>
+    </div>
+
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input de tarefa.
+        const input = document.querySelector("#campoTarefas");
+
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag input de busca/filtro.
+        const inputBuscar = document.querySelector("#campoBuscar");
+
+        //Selecionando tag button de adicionar.
+        const adicionar = document.querySelector("#adicionar");
+
+        //Selecionando tag ul que mostrará a lista de tarefas.
+        const ulLista = document.querySelector("#listaTarefas");
+
+        //Estado que armazenará as tarefas.
+        let tarefas = [];
+
+        //Estado que mostrará qual tarefa deve ser mostrada/buscada.
+        let tarefaBuscada = "";
+
+        form.addEventListener("submit", (e) => {
+             e.preventDefault();
+
+             const campoInput = input.value.trim(); //Capturamos o valor inserido no campo input, mesmo que este tenha espaços em branco. O dado que vem de uma tag input sempre é uma string.
+
+             if(campoInput === "") {
+                aviso.innerText = `Insira uma tarefa válida!`; //Um aviso caso o campo input esteja vazio.
+                return; //Isso encerra essa parte.
+             }
+             aviso.innerText = ""; //Isso remove o aviso caso o input tenha uma tarefa válida.
+
+             const objetoTarefa = {
+                texto: campoInput,
+                id: Date.now() //Esse id adiciona um valor único à nossa tarefa, e essa identficação será usada para o botão remover da lista.
+             };
+
+             tarefas.push(objetoTarefa);
+
+             //Função renderizar ficará aqui.
+             renderizarTela();
+        })
+
+        function renderizarTela () {
+             ulLista.innerHTML = ""; //Isso limpa a tela antes de tudo.
+
+             const tarefaEncontrada = tarefas.filter(t => t.texto.toLowerCase().includes(tarefaBuscada)); //tarefaEncontrada é a cópia de 'tarefas', e ele filtra 'tarefas' para pegar somente os ítens que o seu 'texo' estão inclusos na variável/estado 'mostrarTarefa'.
+
+             tarefaEncontrada.forEach(tarefa => {
+                const li = document.createElement("li"); //Criamos uma tag 'li' que representará nossas tarefas para cada 'tarefa' criada.
+
+                li.innerHTML = `<div class="divRender">
+                    <p>${tarefa.texto}</p>
+                    <button onclick="remover(${tarefa.id})">Remover</button>
+                    </div>`;
+
+                ulLista.appendChild(li);
+             }); 
+        }
+
+        window.remover = (id) => {
+            tarefas = tarefas.filter(t => t.id !== id); //Estamos removendo do array/estado 'tarefas' somente a tarefa que é a que está ativando o botão remover. Ou seja, a que possui o 'id' que se relaciona com o 'id' parâmetro dessa função.
+
+            renderizarTela(); //Isso atualiza a tela depois que uma tarefa é apagada, pra que o DOM reflita como está internamente.
+        }
+
+        inputBuscar.addEventListener("input", (e) => {
+            tarefaBuscada = e.target.value.toLowerCase().trim(); //Nosso estado 'tarefaBusacada' que estava vazia, agora é igual ao elemento que aciona o evento de input, ou seja a própria tag 'inputBuscar'. O que significa que o valor inserido em 'inputBuscar' é que vai ser a tarefaBuscada. E esse dado está em minúsculo e aceita espaços em branco.
+
+            renderizarTela(); //Invocamos renderizarTela para que assim que a 'tarefaBuscada' seja encontrada, a tela mostre justamente ela.
+
+        })
+
+        
+    </script>
+</body>
+</html>

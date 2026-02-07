@@ -1,0 +1,62 @@
+* {
+    box-sizing: border-box;
+} /*Sem essa regra, adicionar padding (espaçamento interno) ou border (borda) faz com que o elemento "cresça" e fique maior do que o tamanho que você definiu.*/
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(173, 173, 173);
+}
+
+[atributo] {
+    background-color: rgb(21, 211, 122);
+    border-radius: 10px;
+    padding-top: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px solid gray;
+    width: 400px;
+    margin-top: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form select {
+    margin: 6px;
+    font-size: 1.0em;
+    border-radius: 5px;
+    border: groove 2px gray;
+
+}
+
+form #button {
+     padding-top: 10px;
+     padding-bottom: 10px;
+     cursor: pointer;
+     font-weight: 600;
+     background-color: rgb(14, 183, 206);
+}
+
+#mostrarDados {
+    margin-top: 20px;
+    background-color: white;
+    height: 80px;
+    width: 600px;
+    border: solid 1px gray;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#mostrarDados p {
+    margin-left: 20px;
+    font-size: 15px;
+}

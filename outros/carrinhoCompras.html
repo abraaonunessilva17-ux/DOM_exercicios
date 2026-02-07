@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Carrinho de Compras Dinâmico</h1>
+    <p id="pInfo">Esse carrinho de compras incluirá todos os conceitos que aprendemos até agora sobre DOM, desde o uso de 'Centralização de Estado', 'Estado Derivado', 'Delegação de Eventos', Fluxo de Dados', 'Função Pura', 'Função como Componentes', 'Re render' e etc. </p>
+
+    <div id="secaoUm">
+        <form id="formulario" novalidate>
+            <label id="labelUm" for="inputNome">Nome</label>
+            <input id="inputNome" type="text" placeholder="Insira o nome do produto..">
+            <label id="labelDois" for="inputPreco">Preço</label>
+            <input id="inputPreco" type="number" placeholder="Insira o preço..">
+
+            <button id="add" type="submit">Criar Produto</button>
+
+            <div id="secaoDois">
+                <p id="aviso"></p>
+            </div>
+
+        </form>
+        <ul id="lista">
+             <!--Aqui mostrará os produtos.-->
+        </ul>
+        <p id="subtotal">Subtotal</p>
+    </div>
+
+    <script>
+        const form = document.querySelector("#formulario");
+        const inputNome = document.querySelector("#inputNome");
+        const inputPreco = document.querySelector("#inputPreco");
+        const adicionar = document.querySelector("#add");
+        const aviso = document.querySelector("#aviso");
+        const lista = document.querySelector("#lista");
+        const subtotal = document.querySelector("#subtotal");
+        subtotal.style.display = "none";
+
+        const state = {
+            produtos: [], //Estado principal.
+        }
+
+        function adicionarProduto(nome, preco) {
+            state.produtos.push({
+                id: Date.now(), nome, preco, quantidade: 1
+            })
+
+            renderizarTela();
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); //Evitar recarregar a página.
+            const campoNome = inputNome.value.trim();
+            const campoPreco = inputPreco.value.trim();
+
+            const numero = Number(campoPreco); //Verifica se o campopRreco estiver vazio ou se tiver letras, o resultado será NaN.
+
+            if(campoNome === "") {
+                 aviso.innerText = "Preencha o campo nome!";
+                 return; //Encerra o código.
+            }
+
+            if(Number.isNaN(numero) || campoPreco === "") { //Se for um NaN ou se o campoPreco for vazio.
+                aviso.innerText = "Preencha o campo preço!"
+                return; // //
+            } else if(numero <= 0 ) {
+                aviso.innerText = "Valor do Produto deve ser acima de 0!"
+                return;
+            } else {
+                aviso.innerText = "";
+
+                adicionarProduto(campoNome, numero); //Invocamos a função 'adicionarProduto' e como argumentos passamos o 'campoNome' e 'numero'.
+                limparInputNome (campoNome); //Invoco a função de limpar campoNome assim que adicionar produto.
+                limparInputPreco (campoPreco); //Invoco a função de limpar campoPreco assim que adicionar produto.
+                return;
+            }
+        })
+
+        function renderizarTela() {
+            lista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            if(state.produtos.length > 0) { //Aqui no if estamos mostrando o 'subtotal' assim que uma tarefa é criada. Ajuda da i.a
+                subtotal.style.display = "block"; //Isso mostra o subtotal.
+
+                const total = state.produtos.reduce((acumulador, p) => acumulador + (p.preco * p.quantidade), 0); //Isso usa o reduce para criar o cálculo do subtotal de produtos e quantidades. Ajuda da i.a
+ 
+                subtotal.innerText = `Subtotal: R$ ${total.toFixed(2).replace('.', ',')}`; //Isso mostra no subtotal os valores. Ajuda da i.a.
+            } else {
+                subtotal.style.display = "none";
+            }
+
+            const produtosParaCriar = [...state.produtos] //Boa prática de estado derivado, cria cópia do estado.
+
+            produtosParaCriar.forEach(produto => {
+                const li = document.createElement("li"); //Cria li para todos os produtos.
+
+                li.innerHTML = renderizarProduto(produto); //Invocamos a 'função pura' de renderização dos produtos.
+
+                lista.appendChild(li);
+                lista.style.visibility = "visible";
+            
+            })
+        }
+
+        function renderizarProduto(produto) {
+            return `<div class="secaoInter">
+                <p>Nome: ${produto.nome}</p>
+                <p>Preço: ${produto.preco}</p>
+                <p>Quantidade: ${produto.quantidade}</p>
+                <button type="button" class="btn-aumentar" data-id="${produto.id}" data-cor="azul" >Aumentar</button>
+                <button type="button" class="btn-diminuir" data-id="${produto.id}" data-cor="amarelo">Diminuir</button>
+                <button type="button" class="btn-remover" data-id="${produto.id}" data-cor="vermelho">Remover</button>
+                </div>`
+        }
+
+        function limparInputNome (nome) {
+             inputNome.value = "";
+
+        }
+
+        function limparInputPreco (preco) {
+            inputPreco.value = "";
+        }
+
+        function removerProduto (id) {
+            state.produtos = state.produtos.filter(p => p.id !== id) //Remove da cópia do estado origial somente o produto que tem o 'id' correto.
+            renderizarTela();
+        }
+
+        function aumentarQuantidade (id) {
+            state.produtos = state.produtos.map(p => {
+                if(p.id === id) { //Verificamos se este é o produto que queremos alterar. Ajuda da i.a
+                    return {...p, quantidade: p.quantidade + 1 }; //Usamos o '...p' para manter 'nome', 'preço', etc. Ajuda da i.a
+                }
+                return p; //Se não for o ID certo, retornamos o produto original sem mexer. Ajuda da i.a
+            });
+            
+            renderizarTela();
+        }
+
+        function diminuirQuantidade (id) {
+            state.produtos = state.produtos.map(p => {
+                if(p.id === id) { //Verificamos se este é o produto que queremos alterar. Ajuda da i.a.
+                    if(p.quantidade > 1 ) { //Fazemos outra verificação para que não diminuamos a quantidade para abaixo de 1. Ajuda da i.a
+                        return {...p, quantidade: p.quantidade - 1 }; //Usamos o '...p' para manter 'nome', 'preço', etc. Ajuda da i.a
+                    }
+                }
+                return p; //Se não for o ID certo, retornamos o produto original sem mexer. Ajuda da i.a
+            });
+            
+            renderizarTela();
+        }
+
+        lista.addEventListener("click", (e) => {
+            const botaoClicado = e.target; //Localiza o botão do produto que foi clicado.
+
+            if(botaoClicado.classList.contains("btn-remover")) {
+                const removerIdCorreto = Number(botaoClicado.dataset.id); //Diz qual botão de remover correto que excluirá a tarefa correta.
+                removerProduto(removerIdCorreto); //Invocamos a função que remove o produto da lista.
+            }
+
+            if(botaoClicado.classList.contains("btn-aumentar")) {
+                const aumentarIdCorreto = Number(botaoClicado.dataset.id); //Diz qual botão de adicionar correto que somará mais um à quantidade do produto.
+                aumentarQuantidade (aumentarIdCorreto); //Invocamos a função que aumenta a quantidade do produto.
+            }
+
+            if(botaoClicado.classList.contains("btn-diminuir")) {
+                const diminuirIdCorreto = Number(botaoClicado.dataset.id); //Diz qual botão de diminuir correto que diminuirá a tarefa correta.
+                diminuirQuantidade(diminuirIdCorreto); //Invocamos a função que diminui a quantidade do produto.
+            }
+        })
+
+        
+    </script>
+</body>
+</html>

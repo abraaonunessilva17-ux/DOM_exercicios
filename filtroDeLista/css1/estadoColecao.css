@@ -1,0 +1,55 @@
+* {
+    box-sizing: border-box;
+}
+
+#campo-tarefa {
+    border-radius: 8px;
+    border: solid 2px black;
+    background-color: rgb(177, 253, 209);
+    width: 200px;
+    padding: 5px;
+}
+
+#btn-adicionar {
+    margin-left: 10px;
+    width: 100px;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 4px;
+    border-radius: 8px;
+    border: solid 2px black;
+    background-color: yellowgreen;
+    box-shadow: -3px 3px 5px 0px #747474;
+}
+
+#btn-adicionar:hover  {
+    margin-top: 5px;
+}
+
+#lista-html {
+    width: 320px;
+    border: solid 2px black;
+    border-radius: 8px;
+    background-color: gray;
+    list-style-type: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+li {
+color: white;
+margin-top: 5px;
+}
+
+li button {
+    margin-left: 20px;
+    font-size: 12px;
+    background-color: orange;
+    border: solid 2px black;
+    border-radius: 8px;
+}
+
+li button:hover {
+    background-color: red;
+    color: white;
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Estado de Coleção</title>
+</head>
+<link rel="stylesheet" href="css1/estadoColecao.css">
+
+<body>
+    <h1>Exercício de Estado de Coleção</h1>
+    <p>Nesse exercício criaremos uma lista de forma dinâmica, mas internamente estaremos trabalhando com o conceito de Estado de Coleção, onde inseriremos dados em um array, que inicialmente será nosso estado "vazio".</p>
+    
+    <input type="text" id="campo-tarefa" placeholder="Nova tarefa...">
+
+    <button id="btn-adicionar">Adicionar</button>
+
+    <ul id="lista-html">
+       
+    </ul>
+
+    <script>
+        //Selecionar tag input.
+        const input = document.querySelector("#campo-tarefa");
+
+        //Selecionar botão.
+        const botao = document.querySelector("#btn-adicionar");
+
+        //Selecionar tag ul.
+        const ul = document.querySelector("#lista-html");
+
+        //Criar estado.
+        let tarefas = [];
+
+       //Criando evento de click para adicionar evento no array/estado.
+       botao.addEventListener("click", (e) => {
+           const dadoInput = input.value; //Isso pega o valor inserido no input.
+
+           if(dadoInput !== "") { //Validação, se o valor enviado não for vazio.
+              tarefas.push(dadoInput);
+              input.value = ""; //Isso limpa o campo que foi inserido para inserir outra tarefa. OBS: Isso poderia estar fora do if, mas aí como não teria nada para limpar, não adiantaria, pois só dentro do if tem algo a limpar.
+
+              //Aqui terá a função de atualizar a tela.
+              renderizarTela();
+           }
+       })
+
+       //Função de renderizar tela.
+       function renderizarTela() {
+        //Limpar tela, sempre é necessário.
+          ul.innerHTML = "";
+ 
+          tarefas.forEach((item, index) => { //usei no estado 'tarefas' o forEach para pegar de cada elemento inserido pelo seu nome/'item' e o 'índice'.
+            const li = document.createElement("li"); //Criei tag li de forma dinâmica. 
+            li.innerText = item; //Inseri na tag li o texto que é o mesmo do 'item' que foi enviado, se foi enviado o elemento "manteiga", ele terá esse nome na sua tag li.
+
+            const remover = document.createElement("button"); //Criamos o botão de remover.
+            remover.innerText = "Remover"; //Demos o nome ao botão.
+            remover.addEventListener("click", (e) => {
+                tarefas.splice(index, 1); //Para remover do estado somente esse evento usando o seu índice.
+
+                renderizarTela(); //Isso é necessário para que se o ítem foi removido do array, isso seja mostrado na tela.
+            })
+
+            li.appendChild(remover); //Adicionando o botão remover na tag li.
+            ul.appendChild(li);
+         })
+       }
+
+    </script>
+</body>
+</html>

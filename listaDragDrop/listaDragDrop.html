@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Drag & Drop</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Lista Drag & Drop</h1>
+    <p id="pTexto">Nesse exercício criarei uma lista com Drag & Drop! Esse é um exercício de nível intermediário +, e vai ser útil para que eu conecte conceitos importantes como o de 'estado', 'fluxo de dados', 'UX', e o próprio Drag & Drop.</p>
+    <p id="pTexto">Terei uma lista de tarefas dinâmica em uma coluna, e na outra terei a lista de tarefas 'feitas' que receberá as tarefas da 1°. Assim quando eu arrastar uma tarefa para a outra lista, isso atualizará os 'estados' das duas listas e refletirá no DOM.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefa</label>
+            <input id="inputTarefa" type="text" placeholder="Insira uma tarefa..">
+
+            <button type="submit" id="buttonAD">Adicionar</button>
+
+            <div id="divAviso"><!--Para ajustar o css do aviso.-->
+            <p id="avisoErro"></p>
+            </div>
+        </form>
+
+        <div id="secaoInterna2">
+        <div id="tituloTarefas">
+            <p>A Fazer</p>
+            <p>Feitas</p>
+        </div>
+
+        <div id="listas">
+        <ul id="ulListaUm" wm-dropzone><!---Aqui ficará a lista dinâmica de tarefas. 'wm dropzone' é o atributo personalizado que representa uma seção do drag & drop.-->
+        </ul>
+
+        <ul id="ulListaDois" wm-dropzone><!--Essa é a outra lista de tarefas que receberá as tarefas prontas.-->
+        </ul>
+        </div>
+
+        </div>
+    </div>
+    
+    <script>
+        //Selecionando tag formulário.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecioando tag p avisoErro.
+        const aviso = document.querySelector("#avisoErro");
+
+        //Selecionando tag ul que mostrará a lista.
+        const listaUm = document.querySelector("#ulListaUm");
+
+        //Selecionando tag ul que receberá tarefas da lista um.
+        const listaDois = document.querySelector("#ulListaDois");
+
+        //Estado da tarefas que serão feitas.
+        let tarefas = [];
+
+        //Estado da tarefas que foram concluídas.
+        let tarefasOk = [];
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const valorInput = input.value; //Pega o valor do campo input.
+
+            if(valorInput === "") { //Validação do campo input se for vazio.
+               aviso.innerText = "Adicione uma tarefa válida!"
+               return; //Para encerrar esse código.
+            }
+
+            aviso.innerText = ""; //Remove o aviso quandotiver tarefas válida.
+
+            const objetoTarefa = {
+                nome: valorInput
+            };
+ 
+            tarefas.push(objetoTarefa);
+
+            //Aqui terá a renderização.
+            renderizarTela();
+
+            input.value = ""; //Limpa o input depois de renderizar.
+        });
+
+        function renderizarTela() {
+            listaUm.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            tarefas.forEach((tarefa, index) => { //Usamos 'index' para que cada tarefa tenha seu identificador. OBS: Se for usar index em forEach, deve se colocar o ('parametro' e 'index') dentro de parênteses.
+                const li = document.createElement("li");
+
+                li.setAttribute("draggable", "true"); //Adicionamos a cada tarefa li a propriedade 'draggable' por meio do 'setAttribute' para que cada tarefa possa ser arrastada.
+
+                li.id = `item-${index}`; //Aqui estamos adicionando um id à nossa 'li', e usamos o 'index' como id.
+
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome; //Estamos inserindo em 'pNome' o texto da tarefa.
+
+                li.appendChild(pNome); //Inserimos a tag pNome na tag li.
+
+                li.addEventListener("dragstart", (e) => { //dragstart é o método que adicionamos na tag li. O '.ondragstart' é um evento que dispara no momento em que o 'arrasto' começa. 
+                    e.dataTransfer.setData('item-id', e.target.id);
+                    //O 'e.dataTransfer' é um objeto especial usado para transportar dados durante o 'drag & drop'.
+                    //O '.setData' é um método do 'dataTransfer', e o 'e.target.id' é o valor a ser transportado, ou seja o 'id do elemento'.
+                });
+
+                listaUm.appendChild(li);
+            });
+
+            listaDois.innerHTML = ""; //Limpar a tela antes de tudo.
+
+            tarefasOk.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome; //Estamos inserindo em 'pNome' o texto da tarefa.
+
+                li.appendChild(pNome); //Inserimos a tag pNome na tag li.
+
+                //Não usamos o 'dragstart' nem 'id' aqui pois nosso objetivo não é de voltar as tarefas da listaDois para listaUm.
+
+                listaDois.appendChild(li);
+            })
+        };
+
+        //Criando os eventos de drop.
+        listaDois.addEventListener("dragover", (e) => {
+            e.preventDefault(); //Por padrão os elementos não podem 'receber' um outro elemento arrastado neles, então isso é para cancelar esse padrão.
+        });
+
+        listaDois.addEventListener("drop", (e) => {
+            e.preventDefault(); //Evita que o navegador tente abrir a tarefa como se fosse um link.
+
+            const id = e.dataTransfer.getData('item-id'); //Recuperamos o id da 'li' que foi arrastada.
+
+            const index = id.split("-")[1]; //Isso serve pra pegar da 'const id' somente o valor 'id', mas como 'item-id' é string e queremos só o 'id', então usamos 'split' para transformar o 'item-id' em array assim: [item, id]. E o [1] no fim indica que pegamos só o 'id' pois ele é indice 1.
+
+            const tarefaRemovida = tarefas.splice(index, 1)[0]; //'tarfeasRemovida' armazena a tarefa tirada do array 'tarefas'. O 'splice' serve para remover do array 'tarefas', e removemos pelo índice, esse índice é da li que foi arrastada, informamos que é só aquela tarefa pelo '1', e o [0] no fim serve pra pegarmos o objeto/tarefa que está no array.
+
+            tarefasOk.push(tarefaRemovida);
+
+            renderizarTela();
+
+        })
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcar Tarefa Como Concluída 2</title>
+    <link rel="stylesheet" href="css1/estilos2.css">
+
+</head>
+<body>
+    <h1>Marcar Tarefa Como Concluída</h1>
+    <p id="paragrafo">Nessa tarefa treinaremos uma coisa nova, o Estado Derivado. Ele é a forma padrão que se utiliza profissionalmente na programação e em frameworks como o React. O estado derivado é utilizar somente uma 'Fonte da Verdade' para declarar o que deve ser mostrado na tela.</p>
+    <p id="paragrafo">Na prática teremos uma lista de tarefas dinâmicas onde cada tarefa terá um checkbox para marcar como concluída, e ao clicar nesse botão a tarefa deve ficar com uma cor diferente e também com um riscado no texto. E além disso teremos botões para filtrar as tarefas que foram concluídas e as que não foram.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefa</label>
+            <input id="inputTarefa" type="text" placeholder="Insira sua tarefa..">
+
+            <button id="add">Adicionar</button>
+
+            <div id="secaoP">
+                <p id="aviso"></p>
+            </div>
+
+            <div>
+                <button onclick="filtroAtual = 'todas'; renderizarTela()" id="todas" type="button">Todas</button>
+                <button onclick="filtroAtual ='ativas'; renderizarTela()" id="ativas" type="button">Ativas</button>
+                <button onclick="filtroAtual = 'concluidas'; renderizarTela()" id="concluidas" type="button">Concluídas</button>
+            </div>
+
+        </form>
+
+        <ul id="ulLista"><!--Aqui será onde a lista dinâmica ficará.-->
+        </ul>
+    </div>
+    
+    <script>
+        //Selecionando tag formulário.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag ul que mostrará a lista.
+        const ulLista = document.querySelector("#ulLista");
+
+        //Selecionando tag botão mostrar todas as tarefas.
+        const todas = document.querySelector("#todas");
+
+        //Selecionando tag botão mostrar todas as tarefas.
+        const ativas = document.querySelector("#ativas");
+
+        //Selecionando tag botão mostrar todas as tarefas.
+        const concluidas = document.querySelector("#concluidas");
+
+        //Estado de coleção.
+        let tarefas = [];
+
+        //Estado do filtro de tarefas.
+        let filtroAtual = "todas"; //Começamos o filtro com string 'todas', mas o nome é opcional.
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const campoInput = input.value;
+
+            if(campoInput === "") {
+                aviso.innerText = "Insira uma tarefa válida!";
+                return; //Encerra o código.
+            }
+
+            aviso.innerText = ""; //Limpa o aviso.
+
+            const objetoTarefa = {
+                nome: campoInput,
+                id: Date.now(), 
+                concluida: false //Assumimos que a tarefa não está concluída.
+            }
+
+            tarefas.push(objetoTarefa);
+
+            input.value = ""; //Limpa o campo input depois de criar tarefa.
+
+            //Renderizar tela.
+            renderizarTela();
+
+        });
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const tarefasParaExibir = tarefas.filter(t => {
+                if(filtroAtual === "ativas") { //Se filtro atual for 'ativas'.
+                    return !t.concluida;
+                }
+                if(filtroAtual === "concluidas") { //Se filtro atual for 'concluídas'.
+                    return t.concluida;
+                }
+                return true; //Se não for nenhum será 'todas'. O 'true' faz parte do 'filter' ele retorna booleano para as condições por padrão.
+            })
+
+            tarefasParaExibir.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                li.id = tarefa.id; //Pra saber qual tarefa será checada usamos o id do objeto.
+
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome; 
+
+                const checkbox = document.createElement("input");
+
+                checkbox.type = "checkbox";
+
+                checkbox.checked = tarefa.concluida; //Aqui diz que a tarefa clicada será a tarefa concluída.
+
+                checkbox.addEventListener("change", (e) => {
+                    tarefa.concluida = !tarefa. concluida; //Invertemos o valor de checkbox = true;
+
+                    renderizarTela();
+                });
+
+                if(tarefa.concluida === true) {
+        
+                    pNome.classList.add("concluida");
+                }
+
+                li.appendChild(checkbox);
+                li.appendChild(pNome);
+
+                ulLista.appendChild(li);
+                ulLista.style.display = "block";
+
+            })
+        }
+    </script>
+</body>
+</html>
+<!--Essa aula -->

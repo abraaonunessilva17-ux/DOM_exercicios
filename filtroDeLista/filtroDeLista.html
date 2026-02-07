@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro de Lista</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Filtro de Lista</h1>
+    <p>Nesse exercício estaremos criando uma tabela de ítens, e ela possuirá um input de busca onde procuraremos um ítem enquanto digitamos.</p>
+
+    <div class="seção">
+    <form>   
+        <div class="divInput">
+          <input type="search" id="meuBusca" name="q" placeholder="Pesquisar Jogador"><!--type="search" é o tipo de input de pesquisa.-->
+        </div>
+
+        <ul class="ulLista"> <!--Os textos que serão comparados com o valor digitado no input estão abaixo.-->
+           <li>Leonel Messi
+              <img src="img/Messi_inter_miami.webp" style="width: 20px;">
+           </li>
+           <li>Cristiano Ronaldo
+              <img src="img/cristiano-ronaldo-al-nassr-e1738614469513.webp" style="width: 20px;">
+           </li>             
+           <li>Emanuel Neüer
+              <img src="img/Neuer-e1751228325648.webp" style="width: 20px;">
+           </li>  
+           <li>Arrascaeta
+              <img src="img/arrascaeta-comemora-1746928076117_v2_1x1.jpg" style="width: 20px;">
+           </li>
+           <li>Gabriel Barbosa
+              <img src="img/Gabigol-Flamengo-Atletico-Copa-Brasil-Final-e1731273424425.webp" style="width: 20px;">
+           </li>
+           <li>Ronaldinho Gaúcho
+              <img src="img/ronaldinho_gol.jpg" style="width: 20px;">
+           </li>
+      </ul>
+    </form> 
+    </div>
+
+    <script>
+        //Selecionando tag input.
+        const campoInput = document.querySelector("#meuBusca");
+
+        //Selecionando as tags <li>.
+        const tagsLi = document.querySelectorAll("li") //Aqui vai pra NodeList e pode usar os métodos dele.
+
+        campoInput.addEventListener('input', (e) => {
+            let valorDeInput = e.target.value; //Usamos o 'value' para pegarmos o valor que é inserido no 'e.target', ou seja na tag <input>. Usamos let pois o valor será alterado nos próximos códigos.
+
+            valorDeInput = valorDeInput.toLowerCase(); //Usamos o 'lowerCase' para transformar o texto que vem do input para minúsculo, pois o Js é sensível a maiúsculo.
+
+            valorDeInput = valorDeInput.trim(); //Usamos o 'trim' para remover os espaços em branco, que podem existir no início ou no fim do texto inserido.
+
+            tagsLi.forEach(item => {
+                const textoDoItem = item.textContent.toLowerCase(); //Aqui pegamos pelo 'forEach' somente o texto que está em cada ítem <li> que criamos, usamos o 'textContent' pra isso, e também transformamos esse texto para minúsculo. O forEach serve porque as 'tagsLi' são NodeList.
+                
+                if (textoDoItem.includes(valorDeInput)) {
+                    item.style.display = ""; //Escrever espaço fechado significa que o ítem será mostrado, pois nele inlcui o texto do input.
+                } else {
+                    item.style.display = "none"; //None quer dizer que o ítem será escondido, pois nele não inclui o texto do input.
+                }
+            })
+        })
+    </script>
+</body>
+</html>

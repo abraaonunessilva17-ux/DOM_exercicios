@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delegação de Eventos Profissional</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Delegação de Eventos</h1>
+
+    <p>Nesse exercício criaremos uma lista de tarefas com botões de Editar e Excluir em cada tarefa dinâmica, e no modo de edição cada tarefa terá um botão de salvar, mas a diferença está na Delegação interna dos Eventos desses botões.</p>
+
+    <p>Essa Delegação de Eventos criada agora será a forma profissional usada na programação, pois ela garante uma 'performance', 'Código Limpo' e 'Dinamicidade' maior que o jeito antigo, onde cada botão tinha o seu próprio evento, e cada vez que criássemos um botão novo ele teria que ter seu evento; mas com a delegação de eventos colocamos apenas um 'EventListener' na tag pai!</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefa</label>  
+            <input id="inputTarefa" type="text" placeholder="Insira sua tarefa..">
+
+            <button>Adicionar</button>
+
+            <div id="secaoInterna">
+                <p id="aviso"></p>
+            </div>
+
+        </form>
+
+        <ul id="ulLista"><!--Ficará a lista de tarefas.-->
+        </ul>
+
+    
+        <script>
+            //Selecionando tag form.
+            const form = document.querySelector("#formulario");
+
+            //Selecionando tag input.
+            const input = document.querySelector("#inputTarefa");
+
+            //Selecionando tag p aviso.
+            const aviso = document.querySelector("#aviso");
+
+            //Selecionando tag ul que mostra a lista.
+            const ulLista = document.querySelector("#ulLista");
+
+            const state = { //'state' é o 'Centralizar Estado'.
+                tarefas: [], //Estado principal das tarefas.
+                editandoId: null //Estado temporário que representa a tarefa que vai ser editada, null quer dizer que não nenhuma agora.
+            }
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault(); 
+
+                const valorInput = input.value;
+
+                if(valorInput === "") {
+                    aviso.innerText = "Insira uma tarefa válida!";
+                    return; //Encerra o código.
+                }
+
+                aviso.innerText = ""; //Fecha o aviso.
+
+                const objetoTarefa = {
+                    nome: valorInput,
+                    id: Date.now() //Determina o id único da tarefa sendo o exato momento em que ele é criado.
+                };
+
+                input.value = ""; //Limpa o campo input assim que a tarefa é criada.
+
+                state.tarefas.push(objetoTarefa); 
+
+                //Renderizar tela.
+                renderizarTela();
+            });
+
+            //Delegação de eventos dos botões dinâmicos de 'excluir', 'editar', e 'salvar'.
+            ulLista.addEventListener("click", (e) => { //Aqui ulLista é a tag pai.
+                const botaoClicado = e.target; //Dizemos que o botão clicado é o 'e.target', ou seja, a tag filho que acionou o evento.
+
+                if(botaoClicado.classList.contains("btn-excluir")) { //Se o botão clicado possui a classe 'btn-excluir' então é um botão de excluir, ;).
+
+                const idExcluirCorreto = Number(botaoClicado.dataset.id); //Aqui recuperamos o 'id' do botão correto! Pois esse (escopo) deve saber qual o botão 'excluir' correto que irá 'apagar sua a tarefa', e definimos isso lá em 'renderizarTela()' com o 'dataset.id'.
+
+                const novaLista = state.tarefas.filter(t => t.id !== idExcluirCorreto); //Isso remove a tarefa correta do 'state.tarefas' usando o 'idExcluirCorreto' que possui o id do botão certo.
+                    
+                state.tarefas = novaLista; //Atualizamos o 'state' com essa mudança no array 'tarefas'.
+
+                renderizarTela(); //Mostra como fica a tela depois de apagar a tarefa.
+                } 
+
+                if(botaoClicado.classList.contains("btn-editar")) { //Se o botão clicado conter a classe 'btn0editar' então é um botão de editar, ;).
+
+                const idEditarCorreto = Number(botaoClicado.dataset.id); //Aqui recuperamos o 'id' do botão correto! Pois esse (escopo) deve saber qual o botão 'editar' correto que irá 'editar sua a tarefa', e definimos isso lá em 'renderizarTela()' com o 'dataset.id'.
+
+                state.editandoId = idEditarCorreto; //state.editandoID dizemos que é igual ao id da tarefa 'idEditarCorreto', assim o estado temporário 'editandoId' sabe qual tarefa editar.
+
+                renderizarTela();
+                } 
+
+                if(botaoClicado.classList.contains("btn-salvar")) { //Se o botão clicado conter a classe 'btn-salvar' então é um botão de salvar, ;).
+
+                const idSalvarCorreto = Number(botaoClicado.dataset.id); //Aqui recuperamos o 'id' do botão correto! Pois esse (escopo) deve saber qual o botão 'salvar' correto que irá 'salvar sua a tarefa', e definimos isso lá em 'renderizarTela()' com o 'dataset.id'.
+
+                const inputDeEdicao = botaoClicado.parentElement.querySelector("input"); //Aqui estamos selecionando a tag 'input' que vai editar a tarefa. Usamos o 'parentElement' para encontrar essa tag que é do escopo da 'renderizarTela()' por meio do botão 'salvar' que é o 'botaoClicado' nesse contexto. Pois esse input está relacionado com o 'salvar'.
+
+                const novoValor = inputDeEdicao.value; //Aqui estamos dizendo que o valor que foi editado na tag input agora está sendo salvo.
+
+                const atualizarTarefaAntiga = state.tarefas.find(t => t.id === idSalvarCorreto); //Atualizamos o 'state.tarefas', pois aqui dizemos que o 'novoValor' é igual à tarefa antiga que foi editada!
+
+                if(atualizarTarefaAntiga) {
+                    atualizarTarefaAntiga.nome = novoValor; //Aqui usamos o 'if' somente como precaução, pois é padrão garantir que a tarefa antiga ainda 'exista' antes de ter seu valor alterado para o 'novoValor'.
+                    //E aí dizemos que o nome dessa tarefa antiga agora é o valor editado.
+                };
+                
+                state.editandoId = null; //Saimos do modo edição.
+
+                renderizarTela(); //Agora mostramos na tela.
+            }
+        
+        })
+
+
+            function renderizarTela() {
+                ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+                const tarefasParaExibir = [...state.tarefas]; //Estamos trabalhando com estado derivado, é boa prática copiar o 'estado' original.
+
+                tarefasParaExibir.forEach(tarefa => {
+
+                    const li = document.createElement("li"); //Li que ficará disponível para ambos os casos abaixo.
+
+                    if(state.editandoId === tarefa.id) {
+                        const inputTarefa = document.createElement("input");
+
+                        inputTarefa.type = "text"; 
+
+                        inputTarefa.value = tarefa.nome; //Passamos o nome da tarefa para o campo input, para que ele fique 'escrito' para ser editado.
+
+                        const salvar = document.createElement("button"); 
+
+                        salvar.innerText = "Salvar";
+
+                        salvar.classList.add("btn-salvar");
+
+                        salvar.dataset.id = tarefa.id; //Aqui demos ao 'salvar' o id via 'dataset.id'! Isso é o que vai transpor esse ID que só existe no escopo da 'renderizarTela' para o escopo da Delegação de eventos.
+
+                        li.appendChild(salvar);
+                        li.appendChild(inputTarefa);
+
+                    }
+                    else {
+                       const pNome = document.createElement("p");
+                       pNome.innerText = tarefa.nome;
+
+                       const excluir = document.createElement("button");
+
+                       excluir.innerText = "Excluir";
+                       excluir.classList.add("btn-excluir"); //Demos uma classe a todos os botões 'excluir' dinâmicos, para usar no EventListener da tag Pai.
+
+                       excluir.dataset.id = tarefa.id; //Aqui demos ao 'excluir' o id via 'dataset.id'! Isso é o que vai transpor esse ID que só existe no escopo da 'renderizarTela' para o escopo da Delegação de eventos.
+
+                       const editar = document.createElement("button");
+
+                       editar.innerText = "Editar";
+                       editar.classList.add("btn-editar"); //Demos uma classe a todos os botões 'excluir' dinâmicos, para usar no EventListener da tag Pai.
+
+                       editar.dataset.id = tarefa.id;
+
+                       li.appendChild(pNome);
+                       li.appendChild(excluir);
+                       li.appendChild(editar);
+
+                    }
+
+                    ulLista.appendChild(li);
+            })
+
+        }
+
+        </script>
+</body>
+</html>

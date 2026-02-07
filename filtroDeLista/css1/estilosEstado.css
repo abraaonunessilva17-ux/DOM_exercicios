@@ -1,0 +1,52 @@
+* {
+    box-sizing: border-box;
+}
+
+
+p {
+    text-align: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /*background-color: black;*/
+}
+
+#players {
+    width: 500px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border: solid 1px gray;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+img {
+    margin: 10px;
+    border-radius: 10px;
+}
+
+#divBotao {
+    margin-top: 20px;
+}
+
+#divBotao button {
+    background-color: black;
+    color: white;
+    border-radius: 8px;
+    border: solid 1px gray;
+    padding: 5px;
+    width: 100px;
+}
+
+#divBotao button:hover {
+    background-color: white;
+    color: black;
+}

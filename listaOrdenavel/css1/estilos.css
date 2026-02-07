@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(211, 184, 66);
+}
+
+h1 {
+    color: white;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+#secaoUm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(0, 102, 255);
+    width: 500px;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+#divCont {
+    display: flex;
+    flex-direction: row;
+}
+
+#divCont label {
+    margin-right: 10px;
+    color: white;
+} 
+
+#inputTarefa {
+    margin-right: 10px;
+    border-radius: 8px;
+    border: 2px solid black;
+    padding-left: 8px;
+    background-color: rgb(168, 220, 250);
+}
+
+#inputTarefa::placeholder {
+    color: rgb(82, 82, 82);
+}
+
+#addButton {
+    width: 80px;
+    border-radius: 8px;
+    border: 2px solid black;
+    font-weight: 600;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#addButton:hover {
+    background-color: greenyellow;
+    transform: translateY(-5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#divCont2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 500px;
+}
+
+#aZ {
+    margin-right: 10px;
+    border-radius: 8px;
+    border: 2px solid black;
+    font-weight: 600;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#aZ:hover {
+    background-color: greenyellow;
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#recente {
+    margin-right: 10px;
+    border-radius: 8px;
+    border: 2px solid black;
+    font-weight: 600;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#recente:hover {
+    background-color: greenyellow;
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#antigo {
+    margin-right: 0px;
+    border-radius: 8px;
+    border: 2px solid black;
+    font-weight: 600;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#antigo:hover {
+    background-color: greenyellow;
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#listaTarefas {
+    border: solid 2px black;
+    border-radius: 8px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    width: 400px;
+    list-style-type: none;
+    background-color: rgb(255, 255, 255);
+}
+
+.divTarefa {
+    display: flex;
+    align-items: center; /* Alinha os dois verticalmente */
+    gap: 10px;
+}
+span {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.divTarefa button {
+    margin-top: -7px;
+    border-radius: 8px;
+    border: 2px solid black;
+    font-weight: 600;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+.divTarefa button:hover {
+    color: white;
+    background-color: rgb(255, 0, 0);
+    transform: translateX(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+    

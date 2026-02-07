@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Ordenável</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Lista Ordenável</h1>
+    <p>Essa é uma excelente evolução para os meus projetos! Agora, o foco sai de "adicionar e remover" e entra na organização dos dados. O grande desafio aqui não é mudar o que está na lista, mas sim a ordem em que os itens aparecem.</p>
+    <p>Para essa tarefa terei uma lista, e terei 3 botões de ordenamento, um deles irá ordenar a lista em ordem A-Z, outro irá ordenar do mais recente ao mais antigo, e outro irá ordenar do mais antigo ao mais recente.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+
+            <div id="divCont">
+            <label for="inputTarefa">Tarefa</label>
+            <input id="inputTarefa" name="inputTarefa" type="text" placeholder="Insira uma tarefa..">
+
+            <button id="addButton" type="submit">Adicionar</button>
+            </div>
+
+            <p id="aviso"></p>
+
+            <div id="divCont2">
+            <button type="button" id="aZ">Ordenar - A-Z</button>
+
+            <button type="button" id="recente">Ordenar Mais recente</button>
+
+            <button type="button" id="antigo">Ordenar Mais antigo</button>
+            </div>
+        </form>
+
+        <ul id="listaTarefas"><!--Aqui será a tela/lista de tarefas.-->
+        </ul>
+    </div>
+
+    <script>
+        //Selecionando tag formulário.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecionando tag p aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag ordenar A-Z.
+        const aZ = document.querySelector("#aZ");
+
+        //Selecionando tag ordernar mais recente.
+        const maisRecente = document.querySelector("#recente");
+
+        //Selecionando tag ordenar mais antigo.
+        const maisAntigo = document.querySelector("#antigo");
+
+        //Selecionando tag ul que será a lista de tarefas.
+        const ulLista = document.querySelector("#listaTarefas");
+
+        //Estado de coleção das tarefas.
+        let tarefas = [];
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); //Evita que o form recarregue a página.
+
+            const campoInput = input.value.trim(); //Pegamos o valor inserido no campo input, mesmo se tiver espaços em branco.
+
+            if(campoInput === "") {
+                aviso.innerText = `Insira uma tarefa válida!`;
+                return; //Isso encerra esse código.
+            };
+
+            aviso.innerText = ""; //Isso retira o aviso se for inserido uma tarefa válida.
+
+            const objetoTarefas = {
+                nome: campoInput, //Demos ao ítem/tarefa a propriedade 'nome'.
+                id: Date.now() //Isso será o 'id' da tarefa, pois cada tarefa será usada pra ser ordenada depois.
+            };
+
+            tarefas.push(objetoTarefas); //Inserimos o objeto da tarefa no estado 'tarefas'.
+
+            //Função renderizar tela.
+            renderizarTela();
+        });
+
+        function renderizarTela(listaParaExibir = tarefas) { //Nessa tarefa não devemos alterar o estado 'tarefas' original, para garantir sua imutabilidade passamos ele como um parâmetro padrão, isto é se não ordenarmos nenhuma lista pelos botões de ordenar, a lista usada será essa!
+            ulLista.innerHTML = ""; //Isso limpa a tela antes de tudo.
+
+            listaParaExibir.forEach(tarefa => {
+                const li = document.createElement("li"); //Cada tarefa cria uma tag li.
+ 
+                li.innerHTML = `<div class="divTarefa">
+                <span>${tarefa.nome}</span>
+                <button onclick="remover(${tarefa.id})">Remover</button>
+                </div>`; //Isso renderiza a tela.
+            
+                ulLista.appendChild(li); //Adicionamos a tag 'li' dentro da tag 'ul'.
+            });
+
+        };
+
+        window.remover = (id) => {
+            tarefas = tarefas.filter(t => t.id !== id); //Isso remove de 'tarefas' somente a tarefa com o 'id' que queremos. Pois esse id se relaciona ou é o mesmo que o 'id' parâmetro da função.
+
+            renderizarTela(); //Aqui nós renderizamos a tela após a remoção da tarefa para que a tela mostre exatamente como está internamente.
+        }
+
+        aZ.addEventListener("click", (e) => {
+            const listaOrdenada = [...tarefas].sort((a, b) => a.nome.localeCompare(b.nome)); //Isso cria um novo 'array/estado' apartir do 'tarefas', e esse será usado para ordenar a lista de A-Z. 
+
+            renderizarTela(listaOrdenada); //Quando reordenar a tela precisamos mostrar ela de forma correta. Usamos o 'listaOrdenada' na função renderizarTela como argumento! Pois ele é uma cópia do array tarefas, e ao ordenamos a lista, não devemos bagunçar o 'tarefas' original.
+        });
+
+        maisRecente.addEventListener("click", (e) => {
+            const listaOrdenada = [...tarefas].sort((a, b) => b.id - a.id); //Isso cria um novo 'array/estado' apartir do 'tarefas', e esse será usado para ordenar a lista do mair recente ao mais antigo.
+
+            renderizarTela(listaOrdenada); //Quando reordenar a tela precisamos mostrar ela de forma correta. Usamos o 'listaOrdenada' na função renderizarTela como argumento! Pois ele é uma cópia do array tarefas, e ao ordenamos a lista, não devemos bagunçar o 'tarefas' original.
+        });
+
+        maisAntigo.addEventListener("click", (e) => {
+            const listaOrdenada = [...tarefas].sort((a, b) => a.id - b.id); //Isso cria um novo 'array/estado' apartir do 'tarefas', e esse será usado para ordenar a lista do mais antigo para o mais novo.
+
+            renderizarTela(listaOrdenada); //Quando reordenar a tela precisamos mostrar ela de forma correta. Usamos o 'listaOrdenada' na função renderizarTela como argumento! Pois ele é uma cópia do array tarefas, e ao ordenamos a lista, não devemos bagunçar o 'tarefas' original.
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcar Tarefa Como Concluída</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Marcar Tarefa Como Concluída</h1>
+    <p id="paragrafo">Essa é uma tarefa excelente porque ela vai te ensinar o conceito de "Sincronização de Estado". Em vez de mudar apenas um texto, você vai mudar uma propriedade do objeto e deixar que o CSS reaja a isso.</p>
+    <p id="paragrafo">Na prática teremos uma lista de tarefas dinâmicas onde cada tarefa terá um checkbox para marcar como concluída, e ao clicar nesse botão a tarefa deve ficar com uma cor diferente e também com um riscado no texto.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefa</label>
+            <input id="inputTarefa" type="text" placeholder="Insira sua tarefa..">
+
+            <button id="add">Adicionar</button>
+
+            <div id="secaoP">
+                <p id="aviso"></p>
+            </div>
+
+        </form>
+
+        <ul id="ulLista"><!--Aqui será onde a lista dinâmica ficará.-->
+        </ul>
+    </div>
+
+    <script>
+        //Selecionando tag formulário.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag ul que mostrará a lista.
+        const ulLista = document.querySelector("#ulLista");
+
+        //Estado de coleção.
+        let tarefas = [];
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const campoInput = input.value; //Pega o valor do campo input.
+
+            if(campoInput === "") {
+                aviso.innerText = "Insira uma tarefa válida!"; 
+                return; //Encerra esse código.
+            };
+
+            aviso.innerText = ""; //Remove o aviso da tela se não tiver campo vazio.
+
+            const objetoTarefa = {
+                nome: campoInput, //Demos o valor de 'campoInput' como sendo o valor da 'nome'.
+                id: Date.now(), //Adicionamos um identificador único a cada tarefa.
+                concluida: false
+            }
+
+            tarefas.push(objetoTarefa);
+
+            input.value = ""; //Limpa o campo input.
+
+            //RenderizarTela abaixo.
+            renderizarTela();
+        });
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo, padrão.
+
+            tarefas.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                li.id = tarefa.id; //Atribuímos à 'li' o mesmo 'id' da tarefa, que foi criada no 'objetoTarefa'.
+
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome; //Adicionamos à tag pNome o 'nome' da tarefa criada no 'objetoTarefa'.
+
+                const checkbox = document.createElement("input"); //Cria uma tag input.
+
+                checkbox.innerText = "Concluir";
+
+                checkbox.type = "checkbox"; //Adiciona o tipo 'checkbox' à tag input.
+
+                checkbox.addEventListener("change", (e) => { //O evento de 'change' é melhor que o de 'click' para checkbox.
+                    tarefa.concluida = !tarefa.concluida; //Criamos uma alternância do valor de 'concluida = false', da propriedade 'concluida' do objeto.
+
+                    renderizarTela(); //Isso mostra que está concluída
+
+                });
+
+                if(tarefa.concluida === true) {
+                    checkbox.checked = tarefa.concluida; //Faz o checkbox ficar 'marcado' quando está selecionado.
+                    pNome.classList.add("concluida"); //Adicionamos a classe concluída que tem 'CSS' só na tarefa que estiver marcada no checkbox.
+                };
+
+
+                li.appendChild(checkbox);
+
+                li.appendChild(pNome); 
+
+                ulLista.appendChild(li);
+                ulLista.style.display = "block"; //Isso mostra minha 'lista' de tarefas somente quando uma tarefa é criada.
+
+            })
+        };
+
+           
+    </script>
+</body>
+</html>

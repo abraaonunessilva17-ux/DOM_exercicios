@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renderizar Dados A partir de Array 2</title>
+    <link rel="stylesheet" href="css1/estilos2.css">
+</head>
+<body>
+    <h1>Renderizar Dados A partir de Array 2</h1>
+    <p>Nesse exercício teremos uma tela com duas tags input, em uma delas inseriremos o nome do objeto, e na outra o seu preço, e abaixo teremos um botão para confirmar tudo. </p>
+
+    <p>Esse exercício servirá para que criemos um sitema onde inserimos dados de objetos e vemos isso sendo criado na tela, mas de forma mais aprofundada que anteriormente.</p>
+
+    <div id="telaDiv">
+        <input id="nome" type="text" placeholder="Insira o nome do objeto">
+
+        <input id="preco" type="number" placeholder="Insira o preço do objeto">
+
+        <button id="criar">Criar Produto</button>
+
+        <div id="result">
+            Aqui terá o resultado.
+        </div>
+
+    </div>
+    
+    <script>
+        //Selecionar tag input nome.
+        const inputNome = document.querySelector("#nome");
+
+        //Selecionar tag input preco.
+        const inputPreco = document.querySelector("#preco");
+
+        //Selecionar tag botão.
+        const criarProduto = document.querySelector("#criar");
+
+        //Selecionar tela de resultado.
+        const tela = document.querySelector("#result");
+
+        //Estado zerado abaixo.
+        let produtos = [];
+
+        criarProduto.addEventListener("click", (e) => {
+            tela.innerHTML = ""; //Para limpar a tela.
+
+            const dadoNome = inputNome.value; //Pega o dado/valor do inputNome.
+            const dadoPreco = inputPreco.value; //Pega o dado/valor do inputPreco.
+
+            const precoNumerico = Number(dadoPreco); //Transformamos o valor do campo preco para tipo numérico, mesmo que ele tenha vindo de um input de type="number".
+
+            if(dadoNome !== "" && !Number.isNaN(precoNumerico)) { // Aqui estamos validando que só entrem dados reais no 'estado'. Usamos o !Number.isNaN(precoNumerico) para validar que é realmente um número. o (!) é a negação de um valor falso.
+
+            const novoProduto = { //Objeto criado para armazenar os dados dos 2 inputs em forma de objeto.
+            nome: dadoNome, //O 'dadoNome' é o valor do campo nome.
+            preco: precoNumerico //O 'precoNumerico' é o valor do campo preco.
+            }
+
+            produtos.push(novoProduto); //Aqui inserimos o objeto criado dentro do nosso estado 'produtos' que era um array vazio.
+            };
+        
+            produtos.forEach(item => {
+                const mostrar = `<div class="telaPronta"><h3> ${item.nome}</h3><p>Preço: ${item.preco},00 R$</p></div>`; //Criamos a const 'mostrar' para armazenar a renderização, aqui cada ítem vai criar 3 tags, uma div pra armazenar as outras, uma 'h3' para o "nome" e uma 'p' para o preço.
+
+                tela.innerHTML += mostrar; //Aqui adicionamos à tela pelo 'innerHTML' o 'resultado' com a renderização. Tem que ser dentro do forEach, pq se for fora a 'mostrar' não existe.
+            })
+
+            inputNome.value = ""; //Limpa o campo inputNome. Do lado de fora do 'forEach' é melhor pra estar.
+            inputPreco.value = ""; //Limpa o campo inputPreco. Do lado de fora do 'forEach' é melhor pra estar.
+        })
+
+    </script>
+</body>
+</html>

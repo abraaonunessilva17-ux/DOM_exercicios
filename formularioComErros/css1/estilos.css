@@ -1,0 +1,78 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: yellowgreen;
+}
+
+h1 {
+    text-align: center;
+}
+
+#inicioP {
+    text-align: center;
+}
+
+#secaoUm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#formulario {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    border: solid 2px black;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: rgb(142, 235, 4);
+}
+
+#formulario input {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: solid 2px black;
+    padding-left: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+#formulario button {
+    margin-top: 10px;
+    width: 100px;
+    background-color: rgb(255, 230, 0);
+    border-radius: 8px;
+    border: solid 2px black;
+    padding: 3px;
+    font-size: 18px;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#formulario button:hover {
+    background-color: red;
+    color: white;
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+.aviso {
+    display: none; /*Os avisos serão reabertos com JS.*/
+    color: red;
+}
+
+#ulLista {
+    /*border: solid 2px black;*/
+    width: 350px;
+    border-radius: 8px;
+    background-color: white;
+    list-style-type: none;
+}
+
+li {
+    font-size: 17px;
+    line-height: 10px; /*Altera a altura entre os textos*/
+
+}

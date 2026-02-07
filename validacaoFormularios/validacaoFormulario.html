@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validação de Formuário</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Validação de Formulário</h1>
+    <p>Nessa aula faremos um exercício de validação de Formulários, essa validação acontecerá informando os erros que foram encontrados no preenchimento dos campos do mesmo.</p>
+
+    <div id="secao1">
+        <form id="formUm" name="formulario" method="GET" action="#" novalidate><!--novalidate é um atributo que impede a validação nativa do HTML no formulário, para que somente o JS o valide.-->
+            <div id="secaoInput">
+            <label for="campoNome">Nome</label>
+            <input type="text" id="campoNome" name="nome" placeholder="Insira seu nome"><br>
+
+            <label for="campoSobrenome">Sobrenome</label>
+            <input type="text" id="campoSobrenome" name="sobrenome" placeholder="Sobrenome"><br>
+            <p id="erroUm"></p>
+
+            <label for="campoEmail">E-mail</label>
+            <input type="email" id="campoEmail" name="email" placeholder="Seu melhor e-mail"><br>
+            <p id="erroDois"></p>
+
+            <label for="campoIdade">Idade</label>
+            <input type="number" id="campoIdade" name="idade" placeholder="Idade">
+            </div>
+            <p id="erroTres"></p>
+            <div id="divButon">
+                <button type="submit">Enviar</button>
+                <p id="sucesso"></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        //Selecionando formulário.
+        const formulario = document.getElementById("formUm");
+
+        //Selecionando input nome.
+        const inputNome = document.querySelector("#campoNome");
+
+        //Selecionando input sobrenome.
+        const inputSobrenome = document.querySelector("#campoSobrenome");
+
+        //Selecioando input e-mail.
+        const inputEmail = document.querySelector("#campoEmail");
+
+        //Selecionando input idade.
+        const inputIdade = document.querySelector("#campoIdade");
+
+        //Selecionando tag de erro1.
+        const erroUm = document.querySelector("#erroUm");
+
+        //Selecionando tag de erro2.
+        const erroDois = document.querySelector("#erroDois");
+
+        //Selecioando tag de erro3.
+        const erroTres = document.querySelector("#erroTres");
+
+        //Selecionando tag de sucesso.
+        const sucesso = document.querySelector("#sucesso");
+
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault(); //Isso evita que o formulário recarregue a página.
+
+            //Criando estado inicial.
+            let validado = true; //Assumindo que esteja tudo certo inicialmente. OBS: O estado deve ficar dentro do evento, pois estando ele fora como 'true', assim que uma validação abaixo der 'validado = false', ela não teria como ser alterada para 'true' liberando assim o form.
+
+            erroUm.innerText = ""; //Limpa erro do nome.
+            erroDois.innerText = ""; //Limpar erro do nome.
+
+            const campoNome = inputNome.value.trim(); //Captuando o valor do input nome. O '.trim()' é para remover espaços desnecessários no input.
+
+            const campoSobrenome = inputSobrenome.value.trim(); //Capturando o valor do input sobrenome. O '.trim()' é para remover espaços desnecessários no input.
+
+            const campoEmail = inputEmail.value; //Capturando o valor do input e-mail.
+
+            const campoIdade = inputIdade.value; //Capturando o valor do input idade.
+
+            const idadeNumerico = Number(campoIdade); //Aqui transformamos o campoIdade em tipo numérico válido.
+
+            //Validações.
+            if(campoNome === "" || campoSobrenome === "") { //Se o campoNome ou sobrenome estiverem vazios.
+                validado = false; //Aqui alteramos o estado para false, indicando um erro.
+                erroUm.innerText = `Erro, preencha os dados acima`; //Aqui a tag p ou 'erroUm' informa o erro.
+            }
+
+            if(!campoEmail.includes("@")) { //Se o campoEmail inclui o "@" para que seja um e-mail, o '!' quer dizer ao contrário, ou seja, se o "@" não existe.
+                validado = false; //Aqui alteramos o estado para false, indicando um erro.
+                erroDois.innerText = `Insira um @ no e-mail.`; //Aqui a tag p ou 'erroDois' informa o erro.
+            }
+
+            if(campoIdade < 18) {
+                validado = false; //Aqui alteramos o estado para false, indicando um erro.
+                erroTres.innerText = `Idade mínima 18 anos.`; //Aqui a tag p ou 'erroTres' informa o erro.
+            }
+
+            if(validado) { //Aqui inserimos a 'ultima alteração' do estado no final, porque já temos todos os 'if' validados com um resultado 'false' para cada erro, e para que o que não for um 'erro' seja aceito usamos isso. ISSO FOI VISTO NA AULA DE ESTADO sobre "red flags".
+            formulario.submit(); //Aqui usamos esse comando direto para que o formulário seja enviado, pois no início usamos o 'preventDefault' para pausarmos o envio, e agora que já validamos tudo precisamos 'enviar'.
+            sucesso.innerText = "Formulário enviado com Sucesso!";
+            }
+        })
+    </script>
+</body>
+</html>

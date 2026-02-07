@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(170, 247, 83);
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+#secaoUm {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#formulario {
+    padding-left: 14px;
+    padding-right: 14px;
+    border: 2px solid black;
+    background-color: rgb(116, 240, 168);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#inputNome {
+    margin-right: 15px;
+    border: solid 2px black;
+    border-radius: 9px;
+    padding-left: 8px;
+}
+
+#labelUm {
+    margin-right: 5px;
+}
+
+#labelDois {
+    margin-right: 5px;
+}
+
+#inputPreco {
+    border: solid 2px black;
+    border-radius: 9px;
+    padding-left: 8px;
+}
+
+#add {
+    margin-left: 15px;
+    border: solid 2px black;
+    border-radius: 8px;
+    background-color: orange;
+    font-weight: bold;
+    padding: 3px;
+    padding-left: 6px;
+    padding-right: 6px;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+}
+
+#add:hover {
+    background-color: rgb(2, 214, 2);
+    color: white;
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#secaoDois {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#aviso {
+    color: red;
+}
+
+#lista {
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    background-color: white;
+    border: solid black 2px;
+    border-radius: 8px;
+    visibility: hidden;
+}
+
+.secaoInter {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding-top: 15px;
+}
+
+.secaoInter p {
+    width: 100%;
+    text-align: left;
+    font-weight: bold;
+    line-height: 0px;
+    margin-bottom: 10px;
+}
+
+.secaoInter button {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    border: solid 2px black;
+    border-radius: 8px;
+}
+
+.secaoInter button[data-cor="azul"] {
+    background-color: rgb(0, 162, 255);
+    font-weight: bold;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+    margin-right: 5px;
+
+}
+
+.secaoInter button[data-cor="azul"]:hover {
+    background-color: rgb(106, 197, 250);
+    transform: translateY(-5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+.secaoInter button[data-cor="amarelo"] {
+    background-color: rgb(238, 255, 0);
+    font-weight: bold;
+    transition: transform 0.2s ease; /* Faz o movimento ser suave e não um "pulo" */
+    margin-right: 10px;
+
+}
+
+.secaoInter button[data-cor="amarelo"]:hover {
+    background-color: rgb(242, 250, 129);
+    transform: translateY(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+.secaoInter button[data-cor="vermelho"] {
+    background-color: rgb(248, 61, 55);
+    font-weight: bold;
+    transform: translateX(-5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+.secaoInter button[data-cor="vermelho"]:hover {
+    background-color: rgb(250, 137, 129);
+    transform: translateX(5px); /* Move 5 pixels para baixo no eixo Y */
+}
+
+#subtotal {
+    margin-top: 1px;
+    border: solid 2px black;
+    border-radius: 8px;
+    background-color: white;
+    width: 500px;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 20px;
+}

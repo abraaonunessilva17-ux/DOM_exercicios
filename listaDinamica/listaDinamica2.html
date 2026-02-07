@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Dinâmica 2</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Lista Dinâmica 2</h1>
+    <p>Estou refazendo esse exercício para fixar o conteúdo de JS.</p>
+    <p>Preencha a lista com valores e depois clique para enviar, depois poderá remover os ítens da lista clicando ao lado delas.</p>
+
+    <div class="seção1">
+        <form class="form">
+            <div class="divInput">
+                <input name="campo" type="text" placeholder="Adicione um filme">
+            </div>
+
+            <ul><!--Aqui receberá as tags <li> dinâmicas.-->
+
+            </ul>
+
+            <div class="divBotão">
+                <button>Adicionar</button>
+            </div>
+
+        </form>
+    </div>
+    
+    <script>
+        //Selecionando o formulário.
+        const form = document.querySelector("form");
+
+        //Selecionando tag input.
+        const campoInput = document.querySelector("input");
+
+        //Selecionando a tag ul que receberá as <li>.
+        const ul = document.querySelector("ul")
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); //Para prevenir o funcionamento padrão do form.
+
+            const formData = new FormData(form); //Para armazenar os dados do input em uma pasta FormData.
+
+            const objFormData = Object.fromEntries(formData); //Para transformar o formData em um objeto comum.
+
+            const valorFormDataText = Object.values(objFormData); //Para pegar somente o texto do input que passou pelo formData.
+
+            const criarLi = document.createElement("li"); //Para criar a tag Li ed forma dinâmica
+
+            criarLi.classList.add("liEstilos");
+
+            criarLi.innerText = valorFormDataText; //Para inserir um texto na tag li, e o texto é o valor do formData no tipo textual.
+
+            const remover = document.createElement("button"); //Para criar a tag botão de forma dinâmica.
+
+            remover.type = "button"; //Para alterar o type do botão, pois se não fizer ele assume o type="submit" que não é o desejado.
+
+            remover.classList.add("botaoRemover"); //Para adicionar ao botão 'remover' a lista de classe CSS "botaoRemover".
+
+            remover.innerText = "remover"; //Para adicionar um texto ao botão.
+
+            remover.addEventListener("click", (e) => {
+                criarLi.style.display = "none";
+            }) //Evento de click para o botão que irá 'remover' a tag li pelo css 'display = "none"'.
+
+            criarLi.appendChild(remover); //Para inserir o botão dentro da tag 'li', pois cada botão pertence a uma li.
+
+            ul.appendChild(criarLi); //Para inserir a tag li na tag ul que é o seu pai.
+        })
+    </script>
+</body>
+</html>

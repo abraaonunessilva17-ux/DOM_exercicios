@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud + Filtro + Estado</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Crud + Filtro + Estado</h1>
+    <p>Agora terei uma tarefa de Estado Composto. Estando no nível Intermediário+, minha aplicação precisa lidar com múltiplas verdades ao mesmo tempo. Imaginando que tenho tem dois potes:</p>
+    <p>Pote A (Dados): Contém todas as minhas tarefas originais.
+
+    Pote B (Filtro): Contém o termo que o usuário está digitando na busca (ex: "estudar").</p>
+
+    <p>O "Estado Composto" é a combinação dessas duas informações para decidir o que aparece na tela.</p>
+    
+    <div id="secao1">
+        <form id="formulario">
+            <input type="text" id="campoTarefas" placeholder="Insira sua tarefa..">
+
+            <div>
+                <button type="submit" id="adicionar">Adicionar</button>
+            </div>
+
+            <p id="aviso"></p>
+
+            <input type="search" id="campoBuscar" placeholder="Buscar tarefa..">
+            
+        </form>
+
+        <ul id="listaTarefas"><!--Aqui ficará a lista de tarefas que serão criadas de forma dinâmica.-->
+        </ul>
+    </div>
+
+    <script>
+        //Selecionando a tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecioando a tag input que insere tarefas.
+        const input = document.querySelector("#campoTarefas");
+
+        //Selecionar a tag p que mostra aviso se input for vazio.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecioanando a tag input do filtro.
+        const inputFiltrar = document.querySelector("#campoBuscar");
+
+        //Selecionar tag button que adiciona a tarefa.
+        const adicionar = document.querySelector("#adicionar");
+
+        //Selecionar tag ul que mostrará a lista de tarefas.
+        const ulLista = document.querySelector("#listaTarefas");
+
+        //Estado que guarda as tarefas/itens.
+        let tarefas = [];
+
+        //Estado que guarda o termo de busca.
+        let termoBusca = "";
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const valorInput = input.value.trim(); //Aqui pegamos o valor inserido no input. OBS: Todo valor de tag input já vem como 'string'.
+
+            if(valorInput === "") {
+                aviso.innerText = `Insira uma tarefa válida`;
+                /*return;*/ //Usar return impede que essa frase continue aparecendo mesmo quando temos uma tarefa válida. OBS: Se usamos um 'if' pra inserir essa validação e paramos seu uso ao fim dela, não é obrigado fazer um 'else' para o contrário disso.
+            } else {
+                aviso.innerText = ""; //Assim que tiver uma tarefa válida, a frase do erro sumirá.
+
+                const objetoTarefa = { //Objeto para armazenar a tarefa vinda do input.
+                nome: valorInput, //'nome' é a propriedade dada à nossa tarefa, e o valor disso é 'valorInput', pois esse dado já está como string com o nome da tarefa.
+
+                id: Date.now() //Damos uma id para o objeto apenas para que o botão de 'remover' da lista possa saber qual tarefa apagar.
+            }
+
+            tarefas.push(objetoTarefa); //Adicionamos o objeto/tarefa no estado/array 'tarefas'.
+
+            renderizarTela();
+            }
+        })
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo
+
+            const tarefasFiltradas = tarefas.filter(t => t.nome.toLowerCase().includes(termoBusca)); //Aqui criamos um segundo 'estado' que guarda as nossas tarefas/itens, isso porque queremos que seja mostrado na lista somente o ítem que tem o termo pesquisado, e os ítens que não tem não devem ser mostrados, mas mesmo sem aparecer, eles continuam na lista/estado principal! Então aqui filtramos o 'tarefas' para retirar dele todos os ítens que não tem o 'termoBusca'.
+
+            tarefasFiltradas.forEach(tarefa => { //Em tarefasFiltradas, o '2' estado "copiado", usamos 'forEach' para que em todas as tarefas com o 'termoBusca' tenham o seguinte..
+                const li = document.createElement("li"); //Criem uma tag li.
+
+                li.innerHTML = `<div class="divRender">
+                <p>${tarefa.nome}</p><button onclick="remover(${tarefa.id})">Remover</button>
+                </div>`; //Renderizem somente esse ítem.
+
+                ulLista.appendChild(li); //E insiram ele na tag 'ulLista'.
+            })
+        }
+
+        window.remover = (id) => { //Função para o botão de remover tarefa.
+            tarefas = tarefas.filter(t => t.id !== id); //Isso deixa no array 'tarefas' todas as que não tem o 'id' da tarefa que vai ser apagada.
+
+            renderizarTela(); //Isso atualiza a tela depois que a remoção acontece, pro DOM refletir o estado na tela.
+        }
+
+        //Evento de filtrar.
+        inputFiltrar.addEventListener("input", (e) => {
+            termoBusca = e.target.value; //'termoBusca' é o estado que armazena o que será buscado, aqui inserimos nele o valor que é inserido no campo de filtro/busca. O 'e.target' é a tag que dispara o evento, a própria 'inputFiltrar'.
+
+            termoBusca = termoBusca.toLowerCase(); //Aqui nós estamos passando o valor pesquisado para minúsculo, pq o Js é sensível a maiúsculo.
+
+            termoBusca = termoBusca.trim(); //Isso faz com que o Js aceite os espaços em branco.
+
+            renderizarTela(); //Invocamos a função para que quando pesquisarmos o termo no campo 'buscar' seja renderizado na tela esse ítem automaticamente.
+
+        })
+    </script>
+</body>
+</html>
+<!--Se você está criando uma lista com botão de remover para cada ítem, usando um estado composto que usa um 'array' assim como nesse exercício, o botão de 'remover' costuma ser criado dentro de uma template string, e por isso a tarefa que vai ser apagada com esse botão necessita de um 'id' que é criado no 'objeto' que representa a tarefa, assim como fizemos.
+
+Mas se for criar uma lista com botão de remover para cada ítem, usando um estado simples 'não array', você não precisa dar um id, nem de criar uma função remover do 'lado de fora'.. só precisa criar o botão de forma dinâmica e inserir o botão na tarefa usando 'appnendChild'.-->
+
+<!--Vendo esse exercício na tela do Browser, você nota que ao inserir tarefas, todas elas aparecem, e ao filtrar só aparece algumas, mas antes de filtrar, todas as tarefas que aparecem não são do 'estado/array' original! São todas do array/cópia! Mas como não foram 'filtradas' elas ainda aparecem.-->
+
+<!--SUPER IMPORTANTE
+Nessa aula vimos o estado composto que é justamente quando precisamos de dois Estados/Fontes da Verdade para decidir o que o DOM mostrará, ou o que será mostrado na tela! Mas isso não é a forma PROFISSIONAL de se fazer isso!
+
+Existe uma forma melhor, conhecida como ESTADO DERIVADO! Que funciona como uma 'visão' antecipada do que deve ser mostrada do 'estado original', essa é a forma profissional do dia a dia de um programador. Nessa forma, você usa apenas o 'estado original' para fazer a mesma coisa que fez nesse exercício!-->

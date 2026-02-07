@@ -1,0 +1,50 @@
+* {
+    box-sizing: borer-box;
+}
+
+p {
+    text-align: center;
+}
+
+body {
+    background-color: rgb(182, 255, 221);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#divTela {
+    border: solid 2px black;
+    width: 340px;
+    border-radius: 8px;
+    background-color: orange;
+}
+
+#divTela p {
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+#tela {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#tela h3 {
+    letter-spacing: 1px;
+    margin-bottom: 0px;
+    font-size: 17px;
+}
+
+#tela p {
+    text-align: center;
+    margin-top: 5px;
+    color: rgb(44, 94, 4);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 1px;
+}

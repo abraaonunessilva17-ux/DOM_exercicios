@@ -1,0 +1,26 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(6, 190, 135);
+}
+
+ul {
+    border: 1px solid gray;
+    width: 400px;
+    background-color: white;
+    padding: 10px;
+    list-style-type: none;
+    border-radius: 10px;
+}
+
+li {
+    margin-left: 0px;
+    font-size: 20px;
+    margin-bottom: 5px;
+}

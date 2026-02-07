@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Dinâmica</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Lista Dinâmica</h1>
+    <p>Preencha a lista com valores e depois clique para enviar, depois poderá remover os ítens da lista clicando ao lado delas.</p>
+
+    <div class="seção1">
+        <form class="form"><!--Criaremos a lista dentro de um form, e não precisamos de 'action', pois nada é mandado pra lugar algum.-->
+
+            <div class="divInput"><!--Div para facilitar a posição do input no form pelo CSS.-->
+            <input name="campo" type="text" placeholder="Adicione um filme">
+            </div>
+
+            <ul><!--Aqui teremos várias tags <li> que serão inseridas dinâmicamente.-->
+
+        </ul>
+
+        <div class="divBotão"><!--Div criada para facilitar a posição do botão no layout.-->
+        <button>Adicionar</button><!--buttom hoje em dia é mais usado que input type="buttom", e é melhor pra CSS.-->
+        </div>
+
+       </form>
+    </div>
+    
+    <script>
+        //Selecionar o form.
+        const formulario = document.querySelector("form");
+
+        //Selecionar a tag input.
+        const inserir = document.querySelector("input");
+
+        //Selecionar tag 'ul' que receberá as 'li' dinâmicas
+        const ul = document.querySelector("ul");
+
+        //Selecionar o botão de envio.
+        const botao1 = document.querySelector("button");
+
+        //Criando o evento que ficará no form.
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault(); //Isso evita o funcionamento padrão do form que é apagar o resultado com refresh na página.
+
+            const dadosDoForm = new FormData(formulario); //Isso cria um pacote com todos os dados inseridos. Só funciona se os imputs tiverem 'name'.
+
+            const dadosParaObjetos = Object.fromEntries(dadosDoForm); //Permite visualizar todos os valores do 'FormData' como se fosse um objeto comum, tentar ver sem isso não funciona.
+
+             const valorFormDataEmTexo = Object.values(dadosParaObjetos); //Aqui é para pegar somente o 'valor' em texto do objeto criado com o FormData
+
+            const criarTagLi = document.createElement('li'); //Cria tag <li>.
+
+            criarTagLi.classList.add('liEstilos') //Adiciona os estilos da classe 'liEstilos' às tags <li>.
+
+            criarTagLi.innerText = valorFormDataEmTexo; //Aqui estamos usando o 'innerText' para inserir somente o 'texto' do objeto FormData nas tags Li.
+
+            const botaoRemoverDaLista = document.createElement('button'); //Isso cria o botão de 'remover' o ítem da lista.
+
+            botaoRemoverDaLista.classList.add('botaoRemover'); //Adcionamos no botão 'remover' uma classList para alterar o seu CSS na folha de estilos.
+
+            botaoRemoverDaLista.type = "button"; //Determina o 'type' do botão, se não fizer, será assumido o type 'submit' e enviará o form sem ser o que queremos.
+
+            botaoRemoverDaLista.innerText = "Remover"; //Adicionamos o texto ao nosso botão.
+
+            botaoRemoverDaLista.addEventListener("click", (e) => {
+                criarTagLi.style.display = "none";
+            }) //Esse é o evento de 'onlick'/click que criamos para remover a tag <li> da lista.
+
+            criarTagLi.appendChild(botaoRemoverDaLista); //Isso adiciona o botão 'remover' na tag 'li'.
+
+            ul.appendChild(criarTagLi); //Aqui inserimos a tag <li> dentro da div pai <ul>.
+        })
+
+    </script>
+</body>
+
+</html>
+
+<!--Para fazer um botão que adiciona um único <li> o botão deve ficar entre as <li>, se for um botão só para adicionar tudo, ele deve ficar fora da <ul>.-->
+
+<!--Exemplo de como as tags li devem ficar ao final:
+<li>
+    <label>
+      <input type="checkbox" name="tarefas" value="pao">
+      Comprar pão
+    </label>
+
+-->
+
+<!--DICAS ESMERALDA
+Elementos dinâmicos + eventos deles
+devem ser criados no mesmo momento, por exemplo, você criou um evento principal de 'submit', mas dentro dele teve um outro evento de 'click' que foi preciso ser criado.
+
+
+Quando você quiser que um elemento tenha:
+texto com 'innertText' + outros elementos (botão, span, ícone…)
+👉 o texto vem primeiro, depois os appendChild.
+
+Se em um form tiver mais de um botão, como nesse caso temos o botão de 'enviar' e os botões de remover da lista, somente um desses botões devem ter o type = "submit", pois assim evita bugs.
+-->
+

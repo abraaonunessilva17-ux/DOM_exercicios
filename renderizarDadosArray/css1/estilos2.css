@@ -1,0 +1,96 @@
+* {
+    box-sizing: borer-box;
+}
+
+p {
+    text-align: center;
+}
+
+body {
+    background-color: rgb(107, 212, 207);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#telaDiv {
+    border: solid 2px black;
+    width: 340px;
+    border-radius: 8px;
+    background-color: orange;
+    padding-top: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#nome {
+    width: 240px;
+    border-radius: 10px;
+    border: solid 2px black;
+    margin-bottom: 15px;
+    background-color: gray;
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: white;
+}
+#nome::placeholder {
+    color: white;
+}
+
+#preco {
+    width: 240px;
+    border-radius: 10px;
+    border: solid 2px black;
+    margin-bottom: 15px;
+    background-color: gray;
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: white;
+}
+
+#preco::placeholder {
+    color: white;
+}
+
+#criar {
+    margin-top: 15px;
+    width: 150px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 2px solid black;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#criar:hover {
+    background-color: green;
+    color: white;
+}
+
+#result {
+     margin-top: 20px;
+     border: solid 1px black;
+     border-radius: 10px;
+     width: 300px;
+     background-color: white;
+     padding-left: 15px;
+     padding-bottom: 20px;
+     display: flex;
+     align-items: baseline;
+     flex-direction: column;
+}
+
+.telaPronta h3 {
+     margin-bottom: -10px;
+     font-size: 18px;
+}
+
+.telaPronta p {
+    margin-bottom: 0px;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Estado3</title>
+    <link rel="stylesheet" href="css1/estilosEstado4.css">
+</head>
+<body>
+    <h1>Exercício de Estado 4</h1>
+    <p>Esse é o quarto exercício de estado, o que faremos é treinar uma forma de estado, esté é focado em mudar estados tendo mais de duas opções.</p>
+    <p>O objetivo do exercício é criar 3 botões de tamanho de roupas, P, M e G. E cada um alterar o estado/texto que vem acima dos botões.</p>
+
+    <div id="cont">
+        <p id="mostrar">Selecione um tamanho</p>
+        <button class="estado1">P</button>
+        <button class="estado2">M</button>
+        <button class="estado3">G</button>
+    </div>
+
+    <script>
+        //Selecionando tags.
+        const botoes = document.querySelectorAll("button"); //Mandei eles pra uma NodeList, e posso usar os métodos dela.
+
+        //Selecionando tag p.
+        const p = document.querySelector("#mostrar");
+
+        //Criando o estado.
+        let tamanhoSelecionado = ""; //Valor fica vazio porque ele depende da escolha dos botões.
+
+        /*function alterarSelecionado () {
+        }*/ //Dessa vez não precisou criar uma função pra trocar o estado, pois são mais de duas opções de estado.
+
+        botoes.forEach(botao => {
+            
+            botao.addEventListener("click", (e) => {
+
+                botoes.forEach(btn => {
+                    btn.style.backgroundColor = "";
+                }) //Esse forEach é adicional! Ele serve pra 'resetar' a cor dos botões, pois no final vou pôr vermelho só no botão clicado, sem isso todos os clicados pegam a cor.
+
+                tamanhoSelecionado = e.target.innerText; //o 'e.target' quer dizer: o elemento que aciona o evento de click, ou seja, o botão.
+
+                p.innerText = `O tamanho escolhido é ${tamanhoSelecionado}`; //Inserimos na tag 'p' que mostra o resultado usando o 'innerText' o 'tamanhoSelecionado'. Assim o valor do 'evento' é mostrado na tag p.
+
+                e.target.style.backgroundColor = "red"; //Adicionamos a cor de fundo 'vermelho' somente no botão clicado 'e.target';
+            })
+        })
+    </script>
+</body>
+</html>
+
+<!--Esse estudo foi sobre o 3° tipo de estado! o  Estado de Atribuição (String/Dinâmico): Você treinou isso com o seletor de tamanhos.-->

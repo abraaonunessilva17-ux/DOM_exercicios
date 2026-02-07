@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capturar Valor Input</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+
+<body>
+    <h1> Capurar Valor Input </h1>
+
+    <p style="text-align: center;">O formulário abaixo serve para capturamos os valores que forem inseridos nele e mostrá-los no espaço abaixo do form. </p>
+
+    <div atributo>
+        <form name="pesquisa" action="#" method="GET"><!--o "#" no action representa a própria página atual, isso quer dizer que quando enviar, os dados serão mandados para o topo da mesma página--> 
+        
+        <!--name"" na tag 'form' é opcional.-->
+        
+        <!--O method ="GET" serve pra mostrar os dados do form na URL. Não usar se tiver dados sensíveis.-->
+            <label for="campo_nome"></label>
+            <input name="nome" id="campo_nome" type="text" placeholder="Insira seu nome" required>
+
+            <label for="campo_sobrenome"></label>
+            <input name="sobrenome" id="campo_sobrenome" type="text" placeholder="Insira seu sobrenome" required>
+
+            <label for="campo_e-mail"></label>
+            <input name="email" id="campo_e-mail" type="e-mail" placeholder="Insira seu e-mail" required>
+
+            <label for="campo_idade"></label>
+            <input name="idade" id="campo_idade" type="number" placeholder="Insira sua idade" required>
+
+            <input id="button" type="submit" value="Enviar formulário">
+            <!--No form usamos o 'name' em todos os imputs e até na tag form, é muito importante, sem ele o form não faz quase nada, não envia pro GET, nem pro POST e nem chega no backend.-->
+        </form>
+    </div>
+
+    <div id="mostrarDados">
+      Aqui ficará o resultado.
+    </div>
+
+    <script>
+        console.log(document.forms); //Para localizar no DevTools o nosso form.
+
+        //Selecionando o 'form'.
+        const form = document.querySelector('form');
+
+        //Selecionando a tela que mostrará os dados do form.
+        const divDeSaida = document.getElementById('mostrarDados');
+
+        //Criando os comandos.
+        form.addEventListener("submit", (e) => {
+             e.preventDefault(); //Prevenir o recarregamento automático da tela, sem isso assim que enviar, os dados somem.
+
+             const DadosDoForm = new FormData(form); //Isso cria um pacote com todos os dados inseridos.
+
+             const dadosConvertidos = Object.fromEntries(DadosDoForm); //Permite visualizar todos os valores do 'FormData' como se fosse um objeto comum, tentar ver sem isso não funciona.
+
+             divDeSaida.innerHTML = `<h3>Dados</h3>
+            <p><strong>Nome:</strong> ${dadosConvertidos.nome}</p> <p><strong>Sobrenome:</strong> ${dadosConvertidos.sobrenome}</p>
+            <p><strong>E-mail:</strong> ${dadosConvertidos.email}</p>
+            <p><strong>Idade:</strong> ${dadosConvertidos.idade} anos</p>`; //Aqui usei o innerHTML para criar tags HTML dentro da DIV id = 'mostarDados', para nos mostrar os dados.
+        });
+        
+    </script>
+</body>
+</html>

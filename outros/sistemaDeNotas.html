@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notas</title>
+</head>
+<body>
+    <h1>Sistema de Notas</h1>
+    <p>Criaremos um filtro de notas "fixo", não dinâmico. Esse exercício treina estado derivado, render condicionado, eventos de input, função pura de filtro, separação de lógica / UI</p>
+
+    <label for="inputBusca">Menor nota</label>
+    <input id="inputBusca" type="number" placeholder="Pesquisar menor nota..">
+
+    <ul id="lista"><!--mostrará a lista-->
+
+    </ul>
+    <p id="textoInfo"></p><!--mostrará -->
+
+    <script>
+        const inputBusca = document.querySelector("#inputBusca"); 
+        const lista = document.querySelector("#lista");
+        const media = document.querySelector("#textoInfo");
+
+        const state = {
+            alunos: [ //Estado principal.
+                { nome: "Abraão", notas: [10, 9]}, 
+                { nome: "Barone", notas: [6, 7]}, 
+                { nome: "Carolina", notas: [7, 5]}, 
+                 { nome: "Débora", notas: [6, 7]}
+                ],
+                menorNota: "" //Estado temporário que altera a DOM.  
+        }
+
+        function mediaNotas (alunos) { //Aqui criaremos a média geral das notas do alunos. E a partir disso pesquisaremos os alunos conforme a média. Se 2 tiverem média '6' só eles aparecerão no filtro.
+            if(alunos.length === 0) { //Se a quantidade de alunos for zero.
+                return 0 //Retorne Zero como sendo a média.
+            }
+            
+            const media = alunos.reduce((acumulador, aluno) => {
+
+                const somaNotasAluno = aluno.notas.reduce((a, b) => a + b, 0); //Somamos primeiro a média das notas de cada aluno individualmente.
+
+                return acumulador + somaNotasAluno;
+            }, 0); 
+
+            const quantidadeDeNotasPorAluno = alunos[0].notas.length; //Armazenamos a quantidade de notas por alunos.
+
+            const totalDeNotas = alunos.length * quantidadeDeNotasPorAluno;
+            //Isso quer dizer: 'alunos.length' é total de alunos, que é multiplicada pela quantidade de notas de cada um.
+
+            return media / totalDeNotas; //Divido a média geral pela quantidade de notas e temos o valor real.
+        }
+
+
+        function renderizarTela () {
+            lista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const alunosFiltrados = filtrarNotas(state.alunos, state.menorNota); //Invocamos na 'alunos Filtrados' a função 'filtrarNotas', pq ela irá alterar o nosso estado conforme uma busca for feita, e como argumentos para ela usamos a 'state.alunos' e 'state.busca'.
+
+            alunosFiltrados.forEach(aluno => {
+                const li = document.createElement("li");
+
+                li.textContent = `Aluno: ${aluno.nome} - Notas: ${aluno.notas.join(" e ")} - Média: ${(aluno.notas[0] + aluno.notas[1]) / 2}`; //Usei o join para substituir a 'virgula' que separa as notas por um 'e'.
+                lista.appendChild(li);
+            })
+
+            const mediaDasNotas = mediaNotas (alunosFiltrados); //'mediaDasNotas' invoca a função 'mediaNotas' e aplica 'alunosFiltrados' como argumento. Isso ativa a média. OBS: Usamos 'alunosFiltrados' direto como argumento pois queremos mostrar a média somente dos alunos que são mostrados.
+
+            media.textContent = alunosFiltrados.length === 0 ? `Nenhum aluno localizado` : `Média geral é ${mediaDasNotas}`; //Aqui estamos alterando o conteúdo de texto da tag 'media' que mostra a 'média'. Na condição ternária temos: se 'alunosFiltrados' estiver vazio, mostre "Nenhum aluno localizado", se não mostre as médias.
+
+        }
+
+        function filtrarNotas (alunos, busca) {
+           if(busca === "") {
+            return alunos
+           } //Se 'busca' for vazia então mostrará todos os alunos.
+
+           const notaMinima = Number(busca); //Se tiver algo no campo busca armazenaremos esse valor em 'notaMinima'.
+
+           return alunos.filter(aluno => {
+            //Calculamos a média de um aluno específico para comparar com os outros.
+            const soma = aluno.notas.reduce((a, b) => a + b, 0); //Soma das notas desse aluno.
+            const mediaIndividual = soma / aluno.notas.length; //Para a média individual dividimos a soma pela quantidade de notas do aluno.
+            
+            return mediaIndividual >= notaMinima; //Só fica na lista se a média for maior ou igual ao que foi digitado.
+           }) 
+
+        }
+
+        inputBusca.addEventListener("input", (e) => {
+            state.menorNota = e.target.value; //Aqui estamos atualizando o estado temporário para que isso altere a tela, e dizemos que esse estado é o dado que é inserido na tag input.
+            renderizarTela();
+        })
+
+        renderizarTela();
+
+    </script>
+</body>
+</html>

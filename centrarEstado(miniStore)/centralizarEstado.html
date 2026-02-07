@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centralizar Estado</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Centralizar Estado</h1>
+    <p>Essa tarefa é o divisor de águas entre quem escreve "scripts" e quem constrói "sistemas".
+
+    Centralizar o estado em uma Mini Store significa parar de deixar suas variáveis importantes soltas pelo código (como let tarefas = [] aqui e let filtroAtual = "" ali) e colocá-las todas dentro de um único "contêiner" oficial.</p>
+    <p>Imagine que seu código é uma empresa:
+
+    Sem Mini Store: Cada funcionário guarda uma informação na sua própria gaveta. Se alguém sai de férias ou a empresa cresce, ninguém sabe onde está nada.
+        
+    Com Mini Store: Existe um cofre central. Se você quer saber o status da empresa, você olha para o cofre.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefas</label>
+            <input id="inputTarefa" type="text" placeholder="Insira uma tarefa">
+
+            <button id="add" type="submit">Adicionar</button>
+
+            <div>
+                <p id="aviso"></p>
+            </div>
+
+        </form>
+
+        <ul id="ulLista"><!--Tarefas ficarão aqui.-->
+        </ul>
+
+    </div>
+    
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+
+        //Selecionando tag p de aviso.
+        const aviso = document.querySelector("#aviso");
+
+        //Selecionando tag ul que mostra a lista.
+        const ulLista = document.querySelector("#ulLista");
+
+        //Objeto state que organizará nossos dados.
+        const state = {
+            tarefas: [], //Estado original de tarefas.
+            editandoId: null //Estado temporário, quem está sendo editado agora, no momento ninguém.
+        };
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const valorInput = input.value; //Pega o valor do input.
+
+            if(valorInput === "") {
+                aviso.innerText = "Insira uma tarefa válida!";
+                return; //Isso encerra esse código.
+            }
+
+            aviso.innerText = ""; //Isso limpa o aviso do campo vazio.
+
+            const objetoTarefa = {
+                nome: valorInput,
+                id: Date.now(), //Usa o momento atual como id único para a tarefa.
+            }
+
+            state.tarefas.push(objetoTarefa); //Usamos o state para puxar 'tarefas'.
+
+            input.value = ""; //Limpa o campo input depois de adicionar tarefa.
+
+            //Renderizar Tela.
+            renderizarTela();
+
+        });
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const tarefasParaExibir = [...state.tarefas]; //Pela lógica do estado derivado criamos uma cópia do 'tarefas' com Spread Operator, o 'state' é o objeto de dados do início. 
+
+            tarefasParaExibir.forEach(tarefa => { //Usamos forEach na cópia do array'.
+
+            const li = document.createElement("li"); //Criamos a li para usar em ambos os casos abaixo.
+
+            if(state.editandoId === tarefa.id) { //Se a tarefa editada tiver o id da tarefa em edição entra em modo editar.
+                const inputTarefa = document.createElement("input"); //Cria tag input pra editar tarefa.
+
+                inputTarefa.type = "text";
+
+                inputTarefa.value = tarefa.nome; //Aqui inseri o nome da tarefa que está sendo editada no input que criei acima, pra ver o nome e editar.
+
+                const salvar = document.createElement("button"); 
+
+                salvar.innerText = "Salvar";
+
+                salvar.addEventListener("click", (e) => {
+                    tarefa.nome = inputTarefa.value; //Grava o novo nome editado da tarefa.
+
+                    state.editandoId = null; //Isso encerra a edição.
+
+                    renderizarTela(); //Atualiza a tela
+                });
+
+                li.appendChild(inputTarefa);
+                li.appendChild(salvar);
+
+            } else {
+
+                li.id = tarefa.id; //Atribuímos a tarefa 'li' o 'id' do objeto.
+
+                const pNome = document.createElement("p");
+                pNome.innerText = tarefa.nome;
+
+                const editar = document.createElement("button");
+
+                editar.type = "button";
+                editar.innerText = "Editar";
+
+                editar.addEventListener("click", (e) => {
+                    state.editandoId = tarefa.id; //Definimos a tarefa que vai ser editada pelo seu ID. Isso manda essa tarefa para a condição 'if' acima, que fará a edição.
+
+                    renderizarTela(); //Renderizar para mostrar que será um input no modo edição. 
+                });
+
+                const excluir = document.createElement("button");
+
+                excluir.type = "button";
+                excluir.innerText = "Excluir";
+
+                excluir.addEventListener("click", (e) => {
+                    const novaLista = state.tarefas.filter(t => t.id !== tarefa.id); //Remove da lista somente a tarefa com o 'id'.
+                    
+                    state.tarefas = novaLista; //Atualizamos nosso 'state' com essa mudança no array 'tarefas'.
+
+                    renderizarTela();
+                })
+
+                li.appendChild(excluir);
+                li.appendChild(editar);
+                li.appendChild(pNome);
+            }
+
+            ulLista.appendChild(li);
+                
+            })
+        };
+    </script>
+</body>
+</html>
+<!--Por que essa tarefa é importante?
+1. Arquitetura (Organização)
+Em vez de passar várias variáveis para lá e para cá, suas funções passam a consultar apenas o objeto state. Isso cria um ponto único de verdade. Se o state.filtro diz "ativas", não tem como outra parte do código achar que é "todas".
+
+2. Clareza (Previsibilidade)
+Quando você olha para o topo do seu código e vê o objeto state, você entende na hora tudo o que o seu aplicativo é capaz de fazer. Se tem um editandoId: null, você já sabe: "Ah, esse app tem uma função de edição".
+
+3. Escalabilidade (Crescimento)
+Se amanhã você quiser adicionar um "Tema Escuro" ou um "Contador de tarefas", você não cria variáveis soltas. Você apenas adiciona tema: "dark" dentro do seu state. O impacto no resto do código é mínimo.-->
+
+<!--DETALHES DO EXERCÍCIO
+Note que no evento de 'excluir' tarefa tivemos que informar ao 'state.tarefas' a mudança! Sempre que apagar uma tarefa em estado derivado usando um objeto como 'state' você deve fazer isso.-->

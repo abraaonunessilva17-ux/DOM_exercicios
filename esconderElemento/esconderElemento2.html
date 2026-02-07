@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esconder Elemento2</title>
+    <link rel="stylesheet" href="css1/estilos.css">
+</head>
+<body>
+    <h1>Esconder Elemento 2</h1>
+    <p>Dessa vez vamos refazer esse exercício, pois a intenção é praticar o que aprendemos de JS.</p>
+    <p>Clique no botão abaixo de uma imagem e ela sumirá, clique de novo e ela voltará a aparecer.</p>
+
+    <div id="caixaImagem">
+        <img id="imgUm" src="img/WhatsApp Image 2025-12-07 at 19.24.30 (1).jpeg">
+
+        <img id="imgDois" src="img/Gemini_Generated_Image_aynrx0aynrx0aynr.png">
+    </div>
+
+    <div id="caixaBotoes">
+        <a class="Mostrar1">Mostrar/Esconder</a>
+        <a class="Mostrar2">Mostrar/Esconder</a>
+    </div>
+
+    <div class="comoFoi">
+        <img src="img/parte1.png" style="width: 300px;"><br>
+        <img src="img/parte2.png" style="width: 300px;"><br>
+        <img src="img/parte3.png" style="width: 300px;">
+    </div>
+    
+    <script>
+        //Selecionando as imagens.
+        const imgUm = document.getElementById('imgUm');
+
+        const imgDois = document.getElementById('imgDois');
+
+        //Selecionando os botões.
+        const botaoUm = document.querySelector('.Mostrar1');
+
+        const botaoDois = document.querySelector('.Mostrar2');
+
+        //Início da lógica.
+        function esconderImgUm () {
+            if(imgUm.style.visibility === 'hidden') {
+                imgUm.style.visibility = 'visible';
+            } else {
+                imgUm.style.visibility = 'hidden'
+            }
+        }
+
+        function esconderImgDois () {
+            if(imgDois.style.visibility === 'visible') {
+                imgDois.style.visibility = 'hidden';
+            } else {
+                imgDois.style.visibility = 'visible';
+            }
+        }
+
+        //Inserir função de esconder imagem 1 no 'botaoUm' usando 'onclick'.
+        botaoUm.onclick = esconderImgUm;
+
+        //Inserir função de esconder imagem 2 no 'botãoDois' usando 'oclick'.
+        botaoDois.onclick = esconderImgDois;
+
+    </script>
+</body>
+</html>

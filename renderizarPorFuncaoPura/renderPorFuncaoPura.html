@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renderização Por Função Pura</title>
+</head>
+<body>
+    <h1>Renderização Por Função Pura</h1>
+
+    <p>Nesse exercício criaremos nossa lista de tarefas por meio de Renderização por Função Pura! Na prática é isso que vai fazer sua cabeça parar de "fritar" com blocos de código gigantes. </p>
+    <p>Uma função pura é algo que treina a 'separação de responsabilidades' e a 'pensar em componentes', pois na programação profissional é assim que se trabalha, ao invés do que fazíamos antes tendo uma função 'renderizarTela' que fazia várias coisas ao mesmo tempo, agora ela fica responsável somente para 'renderizar' a tela. </p>
+    <p>E nesse exercício teremos uma lista de tarefas simples que terá em cada uma um botão de remover tarefa.</p>
+
+    <div id="secaoUm">
+        <form id="formulario">
+            <label for="inputTarefa">Tarefa</label>
+            <input id="inputTarefa" type="text" placeholder="Insira uma tarefa..">
+
+            <button>Adicionar</button>
+
+            <div id="secaoInterna">
+                <p id="aviso"></p>
+            </div>
+
+        </form>
+
+        <ul id="ulLista"><!--Aqui ficará a lista.-->
+        </ul>
+
+    </div>
+
+    <script>
+        //Selecionando tag form.
+        const form = document.querySelector("#formulario");
+        //Selecionando tag input.
+        const input = document.querySelector("#inputTarefa");
+        //Selecionando tag aviso.
+        const aviso = document.querySelector("#aviso");
+        //Selecionando tag ulLista que mostrará a lista de tarefas.
+        const ulLista = document.querySelector("#ulLista");
+        //Estado centralizado.
+        const state = {
+            tarefas: []
+        }
+
+        function adicionarTarefaNoEstado (nome) {
+            state.tarefas.push({nome, id: Date.now()});
+            //renderizar tela.
+            renderizarTela();
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const valorInput = input.value.trim(); //Aqui armazenamos o valor inserido na tag input.
+
+            if(valorInput === "") { //Se o valor input for vazio, validamos. 
+                aviso.innerText = "Insira uma tarefa válida!";
+                return; //Encerra a função.
+            }
+            aviso.innerText = ""; //Removemos o aviso.
+
+            adicionarTarefaNoEstado(valorInput); //Se o valorInput não for vazio invocamos a função de adicionar, e passamos como argumento nela o 'valorInput' que lá será inserido no estado original!
+
+            input.value = ""; //Limpamos o campo input depois de adicionar uma tarefa.
+        });
+
+        function removerTarefa (id) {
+            state.tarefas = state.tarefas.filter(t => t.id !== id); //Aqui no estado centralizado 'state' passamos o 'filter' no 'estado' para remover dele somente a tarefa correta pelo seu 'id'.
+            renderizarTela();
+        };
+
+        ulLista.addEventListener("click", (e) => {
+            const botaoClicado = e.target; //Localizamos o botão que disparará os eventos.
+
+            if(botaoClicado.classList.contains("btn-remover")) {
+                const id = Number(botaoClicado.dataset.id); //Pega o carimbo que colocamos no 'removerTarefa(id)'.
+                removerTarefa (id);
+
+            }
+        });
+
+        function renderizarTela() {
+            ulLista.innerHTML = ""; //Limpa a tela antes de tudo.
+
+            const tarefasParaExibir = [...state.tarefas]; //Criamos uma cópia do estado, boa prática de estado derivado.
+
+            aviso.innerText = state.tarefas.length > 0 ? `A quantidade de tarefas é: ${state.tarefas.length}` : "Insira uma tarefa"; //Extra, para mostrar a quantidade de tarefas. Isso é o seu 'estado derivado.'
+
+            tarefasParaExibir.forEach(tarefa => {
+                const li = document.createElement("li");
+
+                /*li.innerHTML = `<div><p>${tarefa.nome}</p>
+                    <button class="btn-remover" type="button" data-id="${tarefa.id}">Excluir</button>
+                    </div>`;
+
+                ulLista.appendChild(li);*/ 
+
+                //Comentei acima pois essa parte da renderização será feita com a 'função pura'! 
+                li.innerHTML = renderizarTarefa(tarefa); //o parâmetro tarefa aqui se refere ao 'tarefa do forEach'
+                ulLista.appendChild(li);
+            });
+        };
+
+        function renderizarTarefa(tarefa) {
+            //Essa função será passada na função 'renderizaTela()', nesse momento essa 'renderizarTarefa' não sabe o que é o parâmetro 'tarefa', mas quando esta for para a outra função, tarefa vai ser 'a' tarefa a ser criada.
+            return `<div><p>${tarefa.nome}</p>
+                    <button class="btn-remover" type="button" data-id="${tarefa.id}">Excluir</button>
+                    </div>`;
+        };
+
+    </script>
+</body>
+</html>
+
+<!--Com esse exercício onde usamos 'centralizar estado', 'estado derivado', 'delegação de eventos' 'função pura' e até 're-render' (quando vc usou o 'renderizarTela()' nas funções componentes) você apendeu algo EXTREMAMENTE IMPORTANTE! Literalmente o momento 'EUREKA' da programçaõ! Pois você notou que entender o 'fluxo de dados' e a organização, simplificação e reutibilidade de código é mais importante que 'saber fazer qualquer coisinha na tela' como: a função de 'editar', 'apagar' ou qualquer outra na tela! Pois se souber o fluxo, o que você não sabe vira somente um caso de pesquisar e descobrir. -->
